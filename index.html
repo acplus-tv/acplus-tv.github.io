@@ -740,7 +740,7 @@
       <a href="https://github.com/alienwaregf/AC-Plus-TV" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="nav-actions">
-      <button type="button" class="lang-btn" id="langBtn" aria-label="切换语言">繁體</button>
+      <button type="button" class="lang-btn" id="langBtn" aria-label="Switch language">EN</button>
       <a class="nav-cta" href="#install" data-i18n="nav_download">立即下载</a>
     </div>
   </div>
@@ -762,7 +762,7 @@
         <a class="btn-secondary" href="#install" data-i18n="hero_install">安装指南 / NoHome 版</a>
       </div>
       <div class="hero-meta">
-        <span>包名 <code>com.acplus.tv</code></span>
+        <span><span data-i18n="meta_pkg">包名</span> <code>com.acplus.tv</code></span>
         <span data-i18n="meta_free">永久免费 · MIT 开源</span>
         <span data-i18n="meta_ota">支持电视端软件内在线更新</span>
       </div>
@@ -1102,7 +1102,7 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
       <div data-i18n="foot_ack">致谢 pengchujin/aerial-tv（MIT）与 Gathin23/cleanyourtv · 截图为电视实拍，以最新版为准</div>
     </div>
     <div class="foot-links">
-      <a href="https://github.com/alienwaregf/AC-Plus-TV" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://github.com/alienwaregf/AC-Plus-TV" target="_blank" rel="noopener" data-i18n="foot_repo">GitHub 仓库</a>
       <a href="https://github.com/alienwaregf/AC-Plus-TV/releases/latest" target="_blank" rel="noopener">Releases</a>
       <a href="https://github.com/pengchujin/aerial-tv" target="_blank" rel="noopener">Aerial</a>
       <a href="https://github.com/Gathin23/cleanyourtv" target="_blank" rel="noopener">CleanYourTV</a>
@@ -1164,7 +1164,7 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     try {
       await navigator.clipboard.writeText(adbCmd.textContent.trim());
       const old = copyBtn.textContent;
-      copyBtn.textContent = currentLang === 'zh-Hant' ? '已複製 ✓' : '已复制 ✓';
+      copyBtn.textContent = currentLang === 'en' ? 'Copied ✓' : '已复制 ✓';
       setTimeout(() => { copyBtn.textContent = old; }, 1800);
     } catch (_) {}
   });
@@ -1180,55 +1180,56 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
       }
     }).catch(() => {});
 
-  // 5. Simplified / Traditional Chinese i18n
-  const ZH_HANT = {
-    nav_originals: '四大原創', nav_compare: '前後對比', nav_more: '更多特性', nav_install: '下載安裝', nav_download: '立即下載',
-    hero_pill: 'Android TV 5.0+ · 免費開源',
-    hero_title: 'Aerial + CleanYourTV，二合一，一次裝好。',
-    hero_sub: '打開電視，先看到想看的；系統臃腫，電視上自己就能瘦。無廣告、無推薦流，帶資深影迷預告片自動播、Top Shelf 訂閱大卡片、和風天氣與內建系統瘦身。',
-    hero_dl: '下載最新標準版 APK', hero_install: '安裝指南 / NoHome 版',
-    meta_free: '永久免費 · MIT 開源', meta_ota: '支援電視端軟體內線上更新',
-    hero_cap: '電視實拍：YouTube 訂閱大卡片在上，霧面玻璃 Dock 在下',
-    why_h: '為什麼叫 AC+', why_sub: '在兩款優秀開源專案的基礎上，把客廳電視真正日常高頻的體驗做成一體。',
-    why_a: '乾淨的 Apple TV 風格 Android TV 桌面底子，持續同步上游多機型適配，支援航拍桌布、螢幕保護與焦點動效。',
-    why_c: '按電視型號自動匹配推薦停用清單，直接內建到桌面裡，不用再單獨裝工具、不用連電腦敲指令。',
-    why_p_t: '獨佔原創體驗', why_p: '資深影迷預告片自動輪播、Top Shelf 訂閱大卡片、和風天氣全螢幕頁、內建應用市場與一鍵本機 ADB 賦權。',
-    ba_h: '換桌面之前，和之後', ba_sub: '拖曳滑桿對比：告別滿螢幕瀑布流廣告，只留下你的 App、大畫幅桌布與靜謐的客廳。', ba_left: '原裝桌面',
-    orig_h: '四大原創功能', orig_sub: '以下四項均為 AC+ TV Launcher 獨佔原創，Aerial 與 CleanYourTV 原版均不包含。',
-    f1_h: '1. 資深影迷：熱門影視輪播，預告片自動播',
-    f1_p: '打開電視就是今日熱門電影與影集。全螢幕高畫質劇照輪播，停頓片刻即可在桌面原地自動播放帶字幕的預告片，不用點、不用跳 App，同時展示 TMDB、IMDb、爛番茄評分與播出平台；按確認直達 YouTube 觀看完整預告。',
-    f1_tab1: '桌面桌布', f1_tab2: '全螢幕保護',
-    f1_n1: '原圖高畫質無壓暗 · 柔和文字陰影', f1_n2: 'WebView 主播 + 原生 ExoPlayer 兜底', f1_n3: '手機頁填一次 TMDB Key 即可開啟',
-    f2_h: '2. Top Shelf：把想看的內容直接搬上桌面',
-    f2_p: '像 Apple TV 一樣，聚焦第一排 App 時，上方直接呈現大卡片內容流，不用先進 App 翻找。支援自適應 4 / 5 / 6 列版面配置，全 DPI 機型比例一致，第一排背景圖與圖示皆可在手機頁自由替換。',
-    f2_tab1: 'YouTube 訂閱', f2_tab2: '嗶哩熱門', f2_tab3: '虎牙直播',
-    f3_h: '3. 和風天氣：常駐膠囊 + 全螢幕天氣頁',
-    f3_p: '桌面右上角常駐時間與即時天氣，點進內建「天氣」磁貼即可開啟暗色全螢幕天氣頁——即時溫度、體感、空氣品質、天氣預警、整點與七天預報、日出日落及生活指數一屏盡覽；Top Shelf 模式下也支援直接展開天氣大卡片。',
-    f4_h: '4. 系統瘦身：電視上直接做，不碰電腦',
-    f4_p: '不用連電腦、不用敲指令，在電視上拿遙控器就能給臃腫的系統瘦身：自動匹配目前電視型號的推薦停用清單，支援一鍵停用或逐個開關，只停用不解除安裝，隨時可以點「後悔藥」一鍵恢復。',
-    more_h: '細節，同樣毫不妥協', more_sub: '從開機接管、應用安裝到多機型適配，每一步都只為拿起遙控器就能用。',
-    aer_h: 'Apple TV 風格航拍桌布與螢幕保護', aer_p: '航拍片單每天現拉新目錄，支援 1080p / 4K / 4K 杜比視界；螢幕保護還提供我的影片、資深影迷與極簡待機時鐘（白天純白、夜間暗紅）。',
-    aer_tab1: '航拍桌布', aer_tab2: '航拍屏保',
-    m1_h: '內建應用市場', m1_p: '官方直連整合 Emotn Store、Open Shelf、Aptoide TV，自動偵測最新版本：未裝點安裝、新版點更新、最新直接開啟，長按可本機 ADB 賦權。',
-    m2_h: '一鍵設為主畫面', m2_p: '控制中心點擊「設為主畫面」，本機 ADB 一步完成預設桌面、無障礙守護、通知使用權，並把三項系統動畫縮放調至 0.5x，操作更跟手。',
-    m3_h: '訊號源即時預覽', m3_p: '聚焦第一排 HDMI 或直播訊號源磁貼即可全螢幕即時預覽畫面，不用切走就能先看一眼。',
-    m4_h: '手機網頁端設定', m4_p: '同一 Wi-Fi 下瀏覽器開啟 http://電視IP:8799，拖曳排序 App、換圖示、管訂閱、填 API Key，徹底告別電視打字。',
-    m5_h: '繁簡英三語支援', m5_p: '電視端與手機網頁端均完整支援簡體中文、繁體中文（港澳台）與 English，自動跟隨系統語言。',
-    m6_h: '持續同步多機型適配', m6_p: '緊跟上游 Aerial 適配索尼、小米、TCL、雷鳥、海信、飛利浦、極米、萬播等主流電視與投影機。',
-    cmp_h: '一覽對比', t_feat: '功能',
-    t_r1: '資深影迷輪播 + 預告片自動播', t_r2: 'Top Shelf 自訂內容大卡片', t_r3: '和風天氣 + 全螢幕天氣頁',
-    t_wx_a: '內建天氣源', t_wx_c: '外掛提供', t_r4: '內建系統瘦身（免電腦一鍵停用/恢復）', t_sl_c: '獨立 App',
-    t_r5: '內建應用市場 + 本機 ADB 一鍵賦權', t_r6: '標準版 / NoHome 守護版雙包 + 電視內更新',
-    ins_h: '下載與安裝', ins_sub: '不用 root，按你的電視類型任選一個包，下載連結永遠指向 GitHub 最新正式版。',
-    dl1_badge: '推薦 · 大多數電視', dl1_h: '標準版（Standard）', dl1_p: '適用於索尼、小米、外貿盒子及大多數支援更換預設桌面的 Android TV 裝置。支援 ARMv7 / ARMv8 / x64。', dl1_btn: '下載 ACPlus-TV-Launcher.apk',
-    dl2_badge: '受限韌體專用', dl2_h: 'NoHome 守護版', dl2_p: '適用於禁止安裝桌面類 App 的機型（如部分 TCL、海信）。移除 HOME 聲明，透過無障礙服務接管主頁鍵並開機自動進入。', dl2_btn: '下載 ACPlus-TV-Launcher-NoHome.apk',
-    copy_cmd: '複製 ADB 指令',
-    s1_h: '1. 開啟電視偵錯', s1_p: '設定 → 關於 → 連按「內部版本號」7 次，在開發者選項裡開啟「USB 偵錯」與「無線偵錯」。',
-    s2_h: '2. 安裝並一鍵設為主畫面', s2_p: '用隨身碟或上方 ADB 指令安裝，開啟後在控制中心點「設為主畫面」，自動完成權限與 0.5x 動畫最佳化。',
-    s3_h: '3. 手機頁填入 API Key', s3_p: '瀏覽器存取 http://電視IP:8799，填入 TMDB 與和風天氣 Key（頁面內建官方申請直達連結）。',
-    sup_h: '聯繫與讚賞 ☕️', sup_sub: '軟體永久免費開源。如果 AC+ 讓你家客廳清爽了不少，歡迎加微信交流，或隨心請作者喝杯咖啡。',
-    qr1: '作者微信', qr2: '請作者喝咖啡（微信）', qr3: '請作者喝咖啡（支付寶）',
-    foot_ack: '致謝 pengchujin/aerial-tv（MIT）與 Gathin23/cleanyourtv · 截圖為電視實拍，以最新版為準'
+  // 5. Simplified Chinese / English i18n
+  const EN = {
+    nav_originals: 'Originals', nav_compare: 'Compare', nav_more: 'Features', nav_install: 'Install', nav_download: 'Download',
+    hero_pill: 'Android TV 5.0+ · Free & Open Source',
+    hero_title: 'Aerial + CleanYourTV. Two in one, installed once.',
+    hero_sub: 'Turn on your TV and see what you actually want to watch. Clean up system bloat right on the TV. No ads, no recommendation feeds — featuring Cinephile auto-playing trailers, Top Shelf content cards, QWeather, and built-in System Slimming.',
+    hero_dl: 'Download Standard APK', hero_install: 'Install Guide / NoHome',
+    meta_pkg: 'Package', meta_free: 'Free Forever · MIT Open Source', meta_ota: 'In-app OTA updates on TV',
+    hero_cap: 'Real TV photo: YouTube subscription Top Shelf above, frosted glass Dock below',
+    why_h: 'Why AC+', why_sub: 'Built on two great open-source projects, unified into one cohesive living-room experience.',
+    why_a: 'A clean Apple TV-style Android TV launcher foundation with continuous upstream multi-device adaptations, aerial wallpapers, screensavers, and focus motion.',
+    why_c: 'Model-matched system debloat lists built directly into the launcher — no extra tools, no computer required.',
+    why_p_t: 'Exclusive Originals', why_p: 'Cinephile auto-playing trailers, Top Shelf content cards, full-screen QWeather, built-in Quick Store, and one-click local ADB setup.',
+    ba_h: 'Before and after switching', ba_sub: 'Drag the slider to compare: leave cluttered ad feeds behind and keep only your apps, full-bleed art, and a calm living room.', ba_left: 'Stock Home',
+    orig_h: 'Four Original Features', orig_sub: 'Exclusive to AC+ TV Launcher — not found in stock Aerial or CleanYourTV.',
+    f1_h: '1. Cinephile: Trending Movies & Auto-Playing Trailers',
+    f1_p: 'Greet your TV with today’s trending movies and shows. Full-screen high-res stills rotate seamlessly, then auto-play subtitled trailers right on the home screen without launching any app — complete with TMDB, IMDb, and Rotten Tomatoes ratings.',
+    f1_tab1: 'Wallpaper', f1_tab2: 'Screensaver',
+    f1_n1: 'Un-dimmed original stills · Soft text shadow', f1_n2: 'WebView primary + native ExoPlayer fallback', f1_n3: 'Enable with a TMDB Key on the phone page',
+    f2_h: '2. Top Shelf: Your Content Right on Home',
+    f2_p: 'Just like Apple TV, focusing a top-row app reveals large content cards above the Dock. Adapts smoothly across 4 / 5 / 6 columns and every TV DPI, with customizable backgrounds and icons from your phone.',
+    f2_tab1: 'YouTube', f2_tab2: 'Bilibili', f2_tab3: 'Huya Live',
+    f3_h: '3. QWeather: Status Pill + Full-Screen Forecast',
+    f3_p: 'Live time and weather sit cleanly in the top-right corner. Open the built-in Weather tile for a dark full-screen forecast — temperature, feels-like, AQI, alerts, hourly & 7-day outlook, sunrise/sunset, and lifestyle indices.',
+    f4_h: '4. System Slimming: Debloat Right on Your TV',
+    f4_p: 'No PC or command line needed. Automatically matches your TV model’s recommended debloat list for one-click disable or per-app toggling — disables without uninstalling, and restores anytime with one click.',
+    more_h: 'Every Detail Considered', more_sub: 'From default home takeover and app installs to multi-brand compatibility, built to work effortlessly with your remote.',
+    aer_h: 'Apple TV-Style Aerial Wallpapers & Screensavers', aer_p: 'Fresh aerial playlists fetched daily with 1080p, 4K, and 4K Dolby Vision support — plus My Videos, Cinephile, and a minimal StandBy clock (white by day, dim red at night).',
+    aer_tab1: 'Aerial Wallpaper', aer_tab2: 'Aerial Screensaver',
+    m1_h: 'Built-in Quick Store', m1_p: 'Official direct links for Emotn Store, Open Shelf, and Aptoide TV with automatic version checks — install, update, or launch in one click, and long-press to grant install permission via local ADB.',
+    m2_h: 'One-Click Set as Home', m2_p: 'Tap "Set as Home" in Control Center to run local ADB once: sets default launcher, enables Accessibility guard & Notification access, and tunes all three animation scales to 0.5x.',
+    m3_h: 'Live Input Preview', m3_p: 'Focus an HDMI or Live TV tile in the top row for an instant full-screen preview before switching.',
+    m4_h: 'Phone Web Settings', m4_p: 'Open http://<TV-IP>:8799 on your phone over the same Wi-Fi to reorder apps, swap icons, manage YouTube channels, and enter API keys — no typing on TV.',
+    m5_h: 'Simplified, Traditional & English', m5_p: 'Full Simplified Chinese, Traditional Chinese (HK/TW/MO), and English support across both TV and web UI.',
+    m6_h: 'Continuous Device Adaptations', m6_p: 'Synced with upstream Aerial for Sony, Xiaomi, TCL, FFALCON, Hisense, Philips, XGIMI, Wanbo, and more.',
+    cmp_h: 'At a Glance', t_feat: 'Feature',
+    t_r1: 'Cinephile Carousel + Auto-Playing Trailers', t_r2: 'Top Shelf Custom Content Cards', t_r3: 'QWeather + Full-Screen Weather Page',
+    t_wx_a: 'Built-in source', t_wx_c: 'Plugin', t_r4: 'Built-in System Slimming (On-TV Debloat/Restore)', t_sl_c: 'Separate app',
+    t_r5: 'Built-in Quick Store + Local ADB Grants', t_r6: 'Standard / NoHome Dual APKs + In-App OTA',
+    ins_h: 'Download & Install', ins_sub: 'No root required. Pick the APK that fits your TV — links always point to the latest GitHub Release.',
+    dl1_badge: 'Recommended · Most TVs', dl1_h: 'Standard Edition', dl1_p: 'For Sony, Xiaomi, streaming boxes, and most Android TVs that allow changing the default launcher. Supports ARMv7 / ARMv8 / x64.', dl1_btn: 'Download ACPlus-TV-Launcher.apk',
+    dl2_badge: 'Restricted Firmwares', dl2_h: 'NoHome Guard Edition', dl2_p: 'For firmwares that block installing HOME apps (some TCL / Hisense models). Removes CATEGORY_HOME and takes over Home via Accessibility.', dl2_btn: 'Download ACPlus-TV-Launcher-NoHome.apk',
+    copy_cmd: 'Copy ADB Command',
+    s1_h: '1. Enable TV Debugging', s1_p: 'Settings → About → tap Build Number 7 times, then turn on USB Debugging and Wireless Debugging in Developer Options.',
+    s2_h: '2. Install & One-Click Home Setup', s2_p: 'Install via USB drive or the ADB command above, then tap "Set as Home" in Control Center for permissions and 0.5x animations.',
+    s3_h: '3. Add API Keys on Your Phone', s3_p: 'Open http://<TV-IP>:8799 in your phone browser to enter TMDB and QWeather keys (official signup links included on the page).',
+    sup_h: 'Contact & Support ☕️', sup_sub: 'Free and open source forever. If AC+ made your living room cleaner, feel free to connect on WeChat or buy the author a coffee.',
+    qr1: 'Author WeChat', qr2: 'Buy a Coffee (WeChat)', qr3: 'Buy a Coffee (Alipay)',
+    foot_ack: 'Thanks to pengchujin/aerial-tv (MIT) & Gathin23/cleanyourtv · Real TV photos; UI evolves with releases',
+    foot_repo: 'GitHub Repo'
   };
 
   const ZH_HANS = {};
@@ -1236,28 +1237,31 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     ZH_HANS[el.dataset.i18n] = el.textContent;
   });
 
-  let currentLang = /zh-(hant|tw|hk|mo)/i.test(navigator.language || '') ? 'zh-Hant' : 'zh';
+  let currentLang = /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
   const langBtn = document.getElementById('langBtn');
 
   function renderVersionPill() {
     const pill = document.getElementById('versionPill');
-    const base = currentLang === 'zh-Hant' ? ZH_HANT.hero_pill : ZH_HANS.hero_pill;
+    const base = currentLang === 'en' ? EN.hero_pill : ZH_HANS.hero_pill;
     pill.textContent = pill.dataset.ver ? `${pill.dataset.ver} · ${base}` : base;
   }
 
   function applyLang(lang) {
     currentLang = lang;
-    document.documentElement.lang = lang === 'zh-Hant' ? 'zh-Hant' : 'zh-CN';
-    const dict = lang === 'zh-Hant' ? ZH_HANT : ZH_HANS;
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    document.title = lang === 'en'
+      ? 'AC+ TV Launcher — Aerial + CleanYourTV, Two in One'
+      : 'AC+ TV Launcher — Aerial + CleanYourTV，二合一，一次装好';
+    const dict = lang === 'en' ? EN : ZH_HANS;
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const k = el.dataset.i18n;
       if (dict[k]) el.textContent = dict[k];
     });
-    langBtn.textContent = lang === 'zh-Hant' ? '简体' : '繁體';
+    langBtn.textContent = lang === 'en' ? '中文' : 'EN';
     renderVersionPill();
   }
 
-  langBtn.addEventListener('click', () => applyLang(currentLang === 'zh-Hant' ? 'zh' : 'zh-Hant'));
+  langBtn.addEventListener('click', () => applyLang(currentLang === 'en' ? 'zh' : 'en'));
   applyLang(currentLang);
 })();
 </script>
