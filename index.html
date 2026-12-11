@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AC+ TV Launcher — Aerial + CleanYourTV，二合一，一次装好</title>
+<meta name="description" content="无广告、无推荐流的 Apple TV 风格 Android TV 桌面：自带资深影迷预告片轮播、Top Shelf 订阅大卡片、和风天气与电视端内置系统瘦身。">
+<link rel="icon" type="image/png" href="assets/app_icon.png">
+<meta property="og:title" content="AC+ TV Launcher">
+<meta property="og:description" content="Aerial + CleanYourTV，二合一，一次装好。打开电视，先看到想看的；系统臃肿，电视上自己就能瘦。">
+<meta property="og:image" content="assets/topshelf-youtube.jpg">
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #121215;
+    --surface-2: #1C1C20;
+    --surface-3: #26262B;
+    --label: #F5F5F7;
+    --secondary: #A1A1A6;
+    --tertiary: #7C7C82;
+    --accent: #0A84FF;
+    --accent-hover: #409CFF;
+    --green: #30D158;
+    --hairline: rgba(255, 255, 255, 0.10);
+    --hairline-strong: rgba(255, 255, 255, 0.18);
+    --nav-bg: rgba(16, 16, 20, 0.72);
+    --radius-lg: 28px;
+    --radius-md: 20px;
+    --radius-sm: 14px;
+    --max-w: 1120px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html {
+    background: var(--bg);
+    color: var(--label);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--label);
+    font-size: 17px;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-hover); }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+
+  /* Floating functional layer: Liquid Glass strictly confined to the sticky navigation bar */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    backdrop-filter: blur(24px) saturate(1.4);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    height: 56px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--label);
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand img {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .nav-links a {
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.18s ease;
+  }
+  .nav-links a:hover { color: var(--label); }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--hairline-strong);
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 30px;
+    transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+  .lang-btn:hover { color: var(--label); border-color: rgba(255,255,255,0.32); }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 15px;
+    min-height: 32px;
+    border-radius: 999px;
+    transition: background 0.18s ease, transform 0.18s var(--ease);
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--accent-hover); color: #fff; }
+
+  .wrap {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: clamp(56px, 8vw, 96px) 0 clamp(48px, 6vw, 80px);
+    text-align: center;
+  }
+  .hero-icon {
+    width: 84px;
+    height: 84px;
+    border-radius: 20px;
+    margin: 0 auto 24px;
+    box-shadow: 0 18px 50px rgba(10, 132, 255, 0.22);
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--secondary);
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    margin-bottom: 20px;
+  }
+  .hero-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  .hero h1 {
+    margin: 0 auto;
+    font-size: clamp(40px, 6.2vw, 68px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+    max-width: 18ch;
+  }
+  .hero-sub {
+    margin: 20px auto 0;
+    max-width: 640px;
+    font-size: clamp(17px, 2.1vw, 21px);
+    color: var(--secondary);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .hero-actions {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 26px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    background: var(--surface-2);
+    color: var(--label);
+    border: 1px solid var(--hairline-strong);
+  }
+  .btn-secondary:hover {
+    background: var(--surface-3);
+    color: var(--label);
+  }
+  .hero-meta {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hero-stage {
+    margin: clamp(36px, 5vw, 56px) auto 0;
+    max-width: 1020px;
+  }
+  .tv-shot {
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    overflow: hidden;
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+  }
+  .tv-shot img { width: 100%; }
+  .stage-caption {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--secondary);
+    text-align: center;
+  }
+
+  /* Section chrome */
+  section {
+    padding: clamp(64px, 8vw, 112px) 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .sec-head {
+    max-width: 720px;
+    margin: 0 auto 44px;
+    text-align: center;
+  }
+  .sec-kicker {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: clamp(28px, 4.2vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.14;
+  }
+  .sec-head p {
+    margin: 14px 0 0;
+    font-size: 17px;
+    color: var(--secondary);
+  }
+
+  /* Equation strip: A + C + + */
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .formula-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    padding: 28px;
+  }
+  .formula-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--label);
+    margin-bottom: 18px;
+  }
+  .formula-card.plus .formula-mark {
+    background: rgba(10, 132, 255, 0.16);
+    color: var(--accent);
+  }
+  .formula-card h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .formula-card p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--secondary);
+    line-height: 1.6;
+  }
+
+  /* Interactive Before / After Curtain */
+  .compare-box {
+    position: relative;
+    max-width: 980px;
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+    aspect-ratio: 16 / 9;
+  }
+  .compare-box img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .compare-before {
+    clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+  }
+  .compare-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos, 50%);
+    width: 2px;
+    background: rgba(255, 255, 255, 0.92);
+    transform: translateX(-1px);
+    pointer-events: none;
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.7);
+  }
+  .compare-handle {
+    position: absolute;
+    top: 50%;
+    left: var(--pos, 50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(245, 245, 247, 0.95);
+    color: #111;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+  }
+  .compare-tag {
+    position: absolute;
+    top: 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.68);
+    color: var(--label);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    pointer-events: none;
+  }
+  .compare-tag.left { left: 16px; }
+  .compare-tag.right { right: 16px; }
+
+  /* Feature Showcase Blocks */
+  .feature-block {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 44px);
+    margin-bottom: 24px;
+  }
+  .feature-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+  }
+  .feature-copy { max-width: 620px; }
+  .feature-copy h3 {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .feature-copy p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--secondary);
+    line-height: 1.6;
+  }
+
+  /* Apple-style Segmented Control */
+  .seg {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .seg button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 7px 16px;
+    min-height: 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+    white-space: nowrap;
+  }
+  .seg button:hover { color: var(--label); }
+  .seg button[aria-selected="true"] {
+    background: var(--label);
+    color: #000;
+    font-weight: 600;
+  }
+
+  .feature-frame {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    background: #08080A;
+  }
+  .feature-frame img {
+    width: 100%;
+    transition: opacity 0.22s ease;
+  }
+  .feature-notes {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pill-note {
+    font-size: 13px;
+    color: var(--secondary);
+    background: var(--surface-2);
+    border: 1px solid var(--hairline);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  /* Compact highlight grid */
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .mini-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    padding: 24px;
+  }
+  .mini-card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .mini-card p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--secondary);
+    line-height: 1.6;
+  }
+
+  /* Comparison Table */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 580px;
+    font-size: 15px;
+  }
+  th, td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--hairline);
+  }
+  tr:last-child td { border-bottom: 0; }
+  th {
+    background: var(--surface-2);
+    font-weight: 600;
+    color: var(--label);
+    font-size: 14px;
+  }
+  td:not(:first-child), th:not(:first-child) { text-align: center; }
+  .col-ac {
+    background: rgba(10, 132, 255, 0.06);
+    font-weight: 600;
+    color: var(--label);
+  }
+  .yes { color: var(--green); font-weight: 700; }
+  .no { color: var(--tertiary); }
+
+  /* Install Section */
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  .dl-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .dl-card.featured {
+    border-color: rgba(10, 132, 255, 0.45);
+  }
+  .dl-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .dl-card h3 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    font-weight: 600;
+  }
+  .dl-card p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--secondary);
+    line-height: 1.55;
+  }
+  .code-box {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .code-box pre {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13.5px;
+    color: var(--label);
+    line-height: 1.65;
+    overflow-x: auto;
+  }
+  .copy-btn {
+    appearance: none;
+    background: var(--surface-2);
+    border: 1px solid var(--hairline-strong);
+    color: var(--label);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 9px 18px;
+    min-height: 40px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s ease;
+    white-space: nowrap;
+  }
+  .copy-btn:hover { background: var(--surface-3); }
+  .install-steps {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+  }
+  .step-card h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .step-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--secondary);
+    line-height: 1.55;
+  }
+
+  /* Support / QR Section */
+  .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .qr-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    text-align: center;
+  }
+  .qr-frame {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 12px;
+    width: 172px;
+    height: 172px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .qr-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .qr-card span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--label);
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--hairline);
+    padding: 40px 0 56px;
+    color: var(--tertiary);
+    font-size: 13.5px;
+  }
+  .foot-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .foot-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .foot-links a { color: var(--secondary); }
+  .foot-links a:hover { color: var(--label); }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .formula-grid, .mini-grid, .dl-grid, .install-steps, .qr-grid {
+      grid-template-columns: 1fr;
+    }
+    .feature-top { align-items: flex-start; }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .nav {
+      background: #101014;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    :root {
+      --hairline: rgba(255, 255, 255, 0.24);
+      --hairline-strong: rgba(255, 255, 255, 0.38);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="主导航">
+  <div class="nav-inner">
+    <a class="brand" href="#">
+      <img src="assets/app_icon.png" alt="AC+ TV Launcher">
+      <span>AC+ TV Launcher</span>
+    </a>
+    <div class="nav-links">
+      <a href="#originals" data-i18n="nav_originals">四大原创</a>
+      <a href="#compare" data-i18n="nav_compare">前后对比</a>
+      <a href="#more" data-i18n="nav_more">更多特性</a>
+      <a href="#install" data-i18n="nav_install">下载安装</a>
+      <a href="https://github.com/alienwaregf/AC-Plus-TV" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="lang-btn" id="langBtn" aria-label="切换语言">繁體</button>
+      <a class="nav-cta" href="#install" data-i18n="nav_download">立即下载</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero -->
+  <header class="hero">
+    <div class="wrap">
+      <img class="hero-icon" src="assets/app_icon.png" alt="AC+ TV Launcher 图标">
+      <div class="hero-eyebrow">
+        <span class="hero-dot" aria-hidden="true"></span>
+        <span id="versionPill" data-i18n="hero_pill">Android TV 5.0+ · 免费开源</span>
+      </div>
+      <h1 data-i18n="hero_title">Aerial + CleanYourTV，二合一，一次装好。</h1>
+      <p class="hero-sub" data-i18n="hero_sub">打开电视，先看到想看的；系统臃肿，电视上自己就能瘦。无广告、无推荐流，带资深影迷预告片自动播、Top Shelf 订阅大卡片、和风天气与内置系统瘦身。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://github.com/alienwaregf/AC-Plus-TV/releases/latest/download/ACPlus-TV-Launcher.apk" data-i18n="hero_dl">下载最新标准版 APK</a>
+        <a class="btn-secondary" href="#install" data-i18n="hero_install">安装指南 / NoHome 版</a>
+      </div>
+      <div class="hero-meta">
+        <span>包名 <code>com.acplus.tv</code></span>
+        <span data-i18n="meta_free">永久免费 · MIT 开源</span>
+        <span data-i18n="meta_ota">支持电视端软件内在线更新</span>
+      </div>
+
+      <div class="hero-stage">
+        <div class="tv-shot">
+          <img src="assets/topshelf-youtube.jpg" alt="AC+ TV Launcher 主屏幕实拍：YouTube Top Shelf 订阅大卡片与玻璃底板">
+        </div>
+        <p class="stage-caption" data-i18n="hero_cap">电视实拍：YouTube 订阅大卡片在上，磨砂玻璃 Dock 在下</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Why AC+ -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">WHY AC+</div>
+        <h2 data-i18n="why_h">为什么叫 AC+</h2>
+        <p data-i18n="why_sub">在两款优秀开源项目的基础上，把客厅电视真正日常高频的体验做成一体。</p>
+      </div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-mark">A</div>
+          <h3>Aerial</h3>
+          <p data-i18n="why_a">干净的 Apple TV 风格 Android TV 桌面底子，持续同步上游多机型适配，支持航拍壁纸、屏保与焦点动效。</p>
+        </div>
+        <div class="formula-card">
+          <div class="formula-mark">C</div>
+          <h3>CleanYourTV</h3>
+          <p data-i18n="why_c">按电视型号自动匹配推荐停用清单，直接内置到桌面里，不用再单独装工具、不用连电脑敲命令。</p>
+        </div>
+        <div class="formula-card plus">
+          <div class="formula-mark">+</div>
+          <h3 data-i18n="why_p_t">独占原创体验</h3>
+          <p data-i18n="why_p">资深影迷预告片自动轮播、Top Shelf 订阅大卡片、和风天气全屏页、内置应用市场与一键本机 ADB 赋权。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before / After Interactive Curtain -->
+  <section id="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">BEFORE &amp; AFTER</div>
+        <h2 data-i18n="ba_h">换桌面之前，和之后</h2>
+        <p data-i18n="ba_sub">拖动滑块对比：告别满屏瀑布流广告，只留下你的 App、大画幅壁纸与静谧的客厅。</p>
+      </div>
+      <div class="compare-box" id="compareBox" role="slider" tabindex="0" aria-label="换桌面前后对比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--pos: 50%">
+        <img src="assets/aerial-home.jpg" alt="AC+ TV Launcher 干净主屏幕">
+        <img class="compare-before" src="assets/stock-home.jpg" alt="电视原装杂乱首页">
+        <div class="compare-divider" aria-hidden="true"></div>
+        <div class="compare-handle" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6"/><path d="M15 6l6 6-6 6"/></svg>
+        </div>
+        <span class="compare-tag left" data-i18n="ba_left">原装桌面</span>
+        <span class="compare-tag right">AC+ TV Launcher</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Four Originals -->
+  <section id="originals">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">FOUR ORIGINALS</div>
+        <h2 data-i18n="orig_h">四大原创功能</h2>
+        <p data-i18n="orig_sub">以下四项均为 AC+ TV Launcher 独占原创，Aerial 与 CleanYourTV 原版均不包含。</p>
+      </div>
+
+      <!-- 1. Cinephile -->
+      <article class="feature-block">
+        <div class="feature-top">
+          <div class="feature-copy">
+            <h3 data-i18n="f1_h">1. 资深影迷：热门影视轮播，预告片自动播</h3>
+            <p data-i18n="f1_p">打开电视就是今日热门电影与剧集。全屏高清剧照轮播，停顿片刻即可在桌面原地自动播放带字幕的预告片，不用点、不用跳 App，同时展示 TMDB、IMDb、烂番茄评分与播出平台；按确认直达 YouTube 观看完整预告。</p>
+          </div>
+          <div class="seg" role="tablist" data-switcher="cinephile">
+            <button type="button" role="tab" aria-selected="true" data-src="assets/cinephile-home.jpg" data-i18n="f1_tab1">桌面壁纸</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/cinephile-saver.jpg" data-i18n="f1_tab2">全屏屏保</button>
+          </div>
+        </div>
+        <div class="feature-frame">
+          <img id="img-cinephile" src="assets/cinephile-home.jpg" alt="资深影迷壁纸与屏保实拍">
+        </div>
+        <div class="feature-notes">
+          <span class="pill-note" data-i18n="f1_n1">原图高清无压暗 · 柔和文字阴影</span>
+          <span class="pill-note" data-i18n="f1_n2">WebView 主播 + 原生 ExoPlayer 兜底</span>
+          <span class="pill-note" data-i18n="f1_n3">手机页填一次 TMDB Key 即可开启</span>
+        </div>
+      </article>
+
+      <!-- 2. Top Shelf -->
+      <article class="feature-block">
+        <div class="feature-top">
+          <div class="feature-copy">
+            <h3 data-i18n="f2_h">2. Top Shelf：把想看的内容直接搬上桌面</h3>
+            <p data-i18n="f2_p">像 Apple TV 一样，聚焦第一排 App 时，上方直接呈现大卡片内容流，不用先进 App 翻找。支持自适应 4 / 5 / 6 列布局，全 DPI 机型比例一致，第一排背景图与图标皆可在手机页自由替换。</p>
+          </div>
+          <div class="seg" role="tablist" data-switcher="topshelf">
+            <button type="button" role="tab" aria-selected="true" data-src="assets/topshelf-youtube.jpg" data-i18n="f2_tab1">YouTube 订阅</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-bilibili.jpg" data-i18n="f2_tab2">哔哩热门</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-huya.jpg" data-i18n="f2_tab3">虎牙直播</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-afusektv.jpg">AfuseKtV</button>
+          </div>
+        </div>
+        <div class="feature-frame">
+          <img id="img-topshelf" src="assets/topshelf-youtube.jpg" alt="Top Shelf 内容卡片实拍">
+        </div>
+      </article>
+
+      <!-- 3. Weather -->
+      <article class="feature-block">
+        <div class="feature-top">
+          <div class="feature-copy">
+            <h3 data-i18n="f3_h">3. 和风天气：常驻胶囊 + 全屏天气页</h3>
+            <p data-i18n="f3_p">桌面右上角常驻时间与实时天气，点进内置「天气」磁贴即可打开暗色全屏天气页——实时温度、体感、空气质量、天气预警、整点与七天预报、日出日落及生活指数一屏尽览；Top Shelf 模式下也支持直接展开天气大卡片。</p>
+          </div>
+        </div>
+        <div class="feature-frame">
+          <img src="assets/weather-shelf.jpg" alt="和风天气 Shelf 实拍">
+        </div>
+      </article>
+
+      <!-- 4. System Slimming -->
+      <article class="feature-block">
+        <div class="feature-top">
+          <div class="feature-copy">
+            <h3 data-i18n="f4_h">4. 系统瘦身：电视上直接做，不碰电脑</h3>
+            <p data-i18n="f4_p">不用连电脑、不用敲命令，在电视上拿遥控器就能给臃肿的系统瘦身：自动匹配当前电视型号的推荐停用清单，支持一键停用或逐个开关，只停用不卸载，随时可以点「后悔药」一键恢复。</p>
+          </div>
+        </div>
+        <div class="feature-frame">
+          <img src="assets/slimming.jpg" alt="系统瘦身页实拍">
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- More Highlights + Aerial Showcase -->
+  <section id="more">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">CRAFTED FOR LIVING ROOMS</div>
+        <h2 data-i18n="more_h">细节，同样毫不妥协</h2>
+        <p data-i18n="more_sub">从开机接管、应用安装到多机型适配，每一步都只为拿起遥控器就能用。</p>
+      </div>
+
+      <article class="feature-block">
+        <div class="feature-top">
+          <div class="feature-copy">
+            <h3 data-i18n="aer_h">Apple TV 风格航拍壁纸与屏保</h3>
+            <p data-i18n="aer_p">航拍片单每天现拉新目录，支持 1080p / 4K / 4K 杜比视界；屏保还提供我的视频、资深影迷与极简待机时钟（白天纯白、夜间暗红）。</p>
+          </div>
+          <div class="seg" role="tablist" data-switcher="aerial">
+            <button type="button" role="tab" aria-selected="true" data-src="assets/aerial-home.jpg" data-i18n="aer_tab1">航拍壁纸</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/aerial-saver.jpg" data-i18n="aer_tab2">航拍屏保</button>
+          </div>
+        </div>
+        <div class="feature-frame">
+          <img id="img-aerial" src="assets/aerial-home.jpg" alt="航拍壁纸与屏保实拍">
+        </div>
+      </article>
+
+      <div class="mini-grid">
+        <div class="mini-card">
+          <h3 data-i18n="m1_h">内置应用市场</h3>
+          <p data-i18n="m1_p">官方直链集成 Emotn Store、Open Shelf、Aptoide TV，自动检测最新版本：未装点安装、新版点更新、最新直接打开，长按可本机 ADB 赋权。</p>
+        </div>
+        <div class="mini-card">
+          <h3 data-i18n="m2_h">一键设为主屏幕</h3>
+          <p data-i18n="m2_p">控制中心点击「设为主屏幕」，本机 ADB 一步完成默认桌面、无障碍守护、通知使用权，并把三项系统动画缩放调至 0.5x，操作更跟手。</p>
+        </div>
+        <div class="mini-card">
+          <h3 data-i18n="m3_h">信号源实时预览</h3>
+          <p data-i18n="m3_p">聚焦第一排 HDMI 或直播信号源磁贴即可全屏实时预览画面，不用切走就能先看一眼。</p>
+        </div>
+        <div class="mini-card">
+          <h3 data-i18n="m4_h">手机网页端设置</h3>
+          <p data-i18n="m4_p">同一 Wi-Fi 下浏览器打开 <code>http://电视IP:8799</code>，拖拽排序 App、换图标、管订阅、填 API Key，彻底告别电视打字。</p>
+        </div>
+        <div class="mini-card">
+          <h3 data-i18n="m5_h">繁简英三语支持</h3>
+          <p data-i18n="m5_p">电视端与手机网页端均完整支持简体中文、繁體中文（港澳台）与 English，自动跟随系统语言。</p>
+        </div>
+        <div class="mini-card">
+          <h3 data-i18n="m6_h">持续同步多机型适配</h3>
+          <p data-i18n="m6_p">紧跟上游 Aerial 适配索尼、小米、TCL、雷鸟、海信、飞利浦、极米、万播等主流电视与投影仪。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Comparison Table -->
+  <section id="matrix">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">COMPARISON</div>
+        <h2 data-i18n="cmp_h">一览对比</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="t_feat">功能</th>
+              <th class="col-ac">AC+ TV Launcher</th>
+              <th>Aerial</th>
+              <th>CleanYourTV</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="t_r1">资深影迷轮播 + 预告片自动播</td>
+              <td class="col-ac"><span class="yes">✓</span></td>
+              <td><span class="no">—</span></td>
+              <td><span class="no">—</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="t_r2">Top Shelf 自定义内容大卡片</td>
+              <td class="col-ac"><span class="yes">✓</span></td>
+              <td><span class="no">—</span></td>
+              <td><span class="no">—</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="t_r3">和风天气 + 全屏天气页</td>
+              <td class="col-ac"><span class="yes">✓</span></td>
+              <td data-i18n="t_wx_a">自带天气源</td>
+              <td data-i18n="t_wx_c">插件提供</td>
+            </tr>
+            <tr>
+              <td data-i18n="t_r4">内置系统瘦身（免电脑一键停用/恢复）</td>
+              <td class="col-ac"><span class="yes">✓</span></td>
+              <td><span class="no">—</span></td>
+              <td data-i18n="t_sl_c">独立 App</td>
+            </tr>
+            <tr>
+              <td data-i18n="t_r5">内置应用市场 + 本机 ADB 一键赋权</td>
+              <td class="col-ac"><span class="yes">✓</span></td>
+              <td><span class="no">—</span></td>
+              <td><span class="no">—</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="t_r6">标准版 / NoHome 守护版双包 + 电视内更新</td>
+              <td class="col-ac"><span class="yes">✓</span></td>
+              <td><span class="no">—</span></td>
+              <td><span class="no">—</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install & Download -->
+  <section id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">DOWNLOAD &amp; INSTALL</div>
+        <h2 data-i18n="ins_h">下载与安装</h2>
+        <p data-i18n="ins_sub">不用 root，按你的电视类型任选一个包，下载链接永远指向 GitHub 最新正式版。</p>
+      </div>
+
+      <div class="dl-grid">
+        <div class="dl-card featured">
+          <div>
+            <span class="dl-badge" data-i18n="dl1_badge">推荐 · 大多数电视</span>
+            <h3 data-i18n="dl1_h">标准版（Standard）</h3>
+            <p data-i18n="dl1_p">适用于索尼、小米、外贸盒子及大多数支持更换默认桌面的 Android TV 设备。支持 ARMv7 / ARMv8 / x64。</p>
+          </div>
+          <a class="btn-primary" href="https://github.com/alienwaregf/AC-Plus-TV/releases/latest/download/ACPlus-TV-Launcher.apk" data-i18n="dl1_btn">下载 ACPlus-TV-Launcher.apk</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <span class="dl-badge" data-i18n="dl2_badge">受限固件专用</span>
+            <h3 data-i18n="dl2_h">NoHome 守护版</h3>
+            <p data-i18n="dl2_p">适用于禁止安装桌面类 App 的机型（如部分 TCL、海信）。移除 HOME 声明，通过无障碍服务接管主页键并开机自动进入。</p>
+          </div>
+          <a class="btn-secondary" href="https://github.com/alienwaregf/AC-Plus-TV/releases/latest/download/ACPlus-TV-Launcher-NoHome.apk" data-i18n="dl2_btn">下载 ACPlus-TV-Launcher-NoHome.apk</a>
+        </div>
+      </div>
+
+      <div class="code-box">
+        <pre id="adbCmd">adb kill-server &amp;&amp; adb start-server &amp;&amp; adb connect &lt;电视IP&gt;:5555
+adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
+        <button type="button" class="copy-btn" id="copyBtn" data-i18n="copy_cmd">复制 ADB 命令</button>
+      </div>
+
+      <div class="install-steps">
+        <div class="step-card">
+          <h4 data-i18n="s1_h">1. 打开电视调试</h4>
+          <p data-i18n="s1_p">设置 → 关于 → 连按「内部版本号」7 次，在开发者选项里开启「USB 调试」与「无线调试」。</p>
+        </div>
+        <div class="step-card">
+          <h4 data-i18n="s2_h">2. 安装并一键设为主屏幕</h4>
+          <p data-i18n="s2_p">用 U 盘或上方 ADB 命令安装，打开后在控制中心点「设为主屏幕」，自动完成权限与 0.5x 动画优化。</p>
+        </div>
+        <div class="step-card">
+          <h4 data-i18n="s3_h">3. 手机页填入 API Key</h4>
+          <p data-i18n="s3_p">浏览器访问 <code>http://电视IP:8799</code>，填入 TMDB 与和风天气 Key（页面内置官方申请直达链接）。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support & Contact -->
+  <section id="support">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">CONTACT &amp; SUPPORT</div>
+        <h2 data-i18n="sup_h">联系与赞赏 ☕️</h2>
+        <p data-i18n="sup_sub">软件永久免费开源。如果 AC+ 让你家客厅清爽了不少，欢迎加微信交流，或随心请作者喝杯咖啡。</p>
+      </div>
+      <div class="qr-grid">
+        <div class="qr-card">
+          <div class="qr-frame"><img src="assets/qr_author_wechat.png" alt="作者微信二维码"></div>
+          <span data-i18n="qr1">作者微信</span>
+        </div>
+        <div class="qr-card">
+          <div class="qr-frame"><img src="assets/qr_buy_coffee.png" alt="微信赞赏二维码"></div>
+          <span data-i18n="qr2">请作者喝咖啡（微信）</span>
+        </div>
+        <div class="qr-card">
+          <div class="qr-frame"><img src="assets/qr_buy_coffee_alipay.png" alt="支付宝赞赏二维码"></div>
+          <span data-i18n="qr3">请作者喝咖啡（支付宝）</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>
+      <div style="color: var(--secondary); font-weight: 500; margin-bottom: 6px;">AC+ TV Launcher</div>
+      <div data-i18n="foot_ack">致谢 pengchujin/aerial-tv（MIT）与 Gathin23/cleanyourtv · 截图为电视实拍，以最新版为准</div>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/alienwaregf/AC-Plus-TV" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://github.com/alienwaregf/AC-Plus-TV/releases/latest" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/pengchujin/aerial-tv" target="_blank" rel="noopener">Aerial</a>
+      <a href="https://github.com/Gathin23/cleanyourtv" target="_blank" rel="noopener">CleanYourTV</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // 1. Segmented switchers for screenshots
+  document.querySelectorAll('.seg[data-switcher]').forEach(seg => {
+    const key = seg.dataset.switcher;
+    const img = document.getElementById('img-' + key);
+    if (!img) return;
+    seg.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.getAttribute('aria-selected') === 'true') return;
+        seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', 'false'));
+        btn.setAttribute('aria-selected', 'true');
+        img.style.opacity = '0.35';
+        const nextSrc = btn.dataset.src;
+        const preload = new Image();
+        preload.onload = () => { img.src = nextSrc; img.style.opacity = '1'; };
+        preload.onerror = () => { img.src = nextSrc; img.style.opacity = '1'; };
+        preload.src = nextSrc;
+      });
+    });
+  });
+
+  // 2. Before / After interactive curtain (pointer + keyboard accessible)
+  const box = document.getElementById('compareBox');
+  let pos = 50, dragging = false;
+  function setPos(pct) {
+    pos = Math.max(0, Math.min(100, pct));
+    box.style.setProperty('--pos', pos.toFixed(1) + '%');
+    box.setAttribute('aria-valuenow', String(Math.round(pos)));
+  }
+  function updateFromClientX(x) {
+    const rect = box.getBoundingClientRect();
+    setPos(((x - rect.left) / rect.width) * 100);
+  }
+  box.addEventListener('pointerdown', e => {
+    dragging = true;
+    box.setPointerCapture(e.pointerId);
+    updateFromClientX(e.clientX);
+  });
+  box.addEventListener('pointermove', e => { if (dragging) updateFromClientX(e.clientX); });
+  box.addEventListener('pointerup', () => { dragging = false; });
+  box.addEventListener('pointercancel', () => { dragging = false; });
+  box.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); setPos(pos - 5); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); setPos(pos + 5); }
+  });
+
+  // 3. Copy ADB command
+  const copyBtn = document.getElementById('copyBtn');
+  const adbCmd = document.getElementById('adbCmd');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(adbCmd.textContent.trim());
+      const old = copyBtn.textContent;
+      copyBtn.textContent = currentLang === 'zh-Hant' ? '已複製 ✓' : '已复制 ✓';
+      setTimeout(() => { copyBtn.textContent = old; }, 1800);
+    } catch (_) {}
+  });
+
+  // 4. Fetch live latest version from GitHub Releases
+  fetch('https://api.github.com/repos/alienwaregf/AC-Plus-TV/releases/latest')
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (d && d.tag_name) {
+        const pill = document.getElementById('versionPill');
+        pill.dataset.ver = d.tag_name;
+        renderVersionPill();
+      }
+    }).catch(() => {});
+
+  // 5. Simplified / Traditional Chinese i18n
+  const ZH_HANT = {
+    nav_originals: '四大原創', nav_compare: '前後對比', nav_more: '更多特性', nav_install: '下載安裝', nav_download: '立即下載',
+    hero_pill: 'Android TV 5.0+ · 免費開源',
+    hero_title: 'Aerial + CleanYourTV，二合一，一次裝好。',
+    hero_sub: '打開電視，先看到想看的；系統臃腫，電視上自己就能瘦。無廣告、無推薦流，帶資深影迷預告片自動播、Top Shelf 訂閱大卡片、和風天氣與內建系統瘦身。',
+    hero_dl: '下載最新標準版 APK', hero_install: '安裝指南 / NoHome 版',
+    meta_free: '永久免費 · MIT 開源', meta_ota: '支援電視端軟體內線上更新',
+    hero_cap: '電視實拍：YouTube 訂閱大卡片在上，霧面玻璃 Dock 在下',
+    why_h: '為什麼叫 AC+', why_sub: '在兩款優秀開源專案的基礎上，把客廳電視真正日常高頻的體驗做成一體。',
+    why_a: '乾淨的 Apple TV 風格 Android TV 桌面底子，持續同步上游多機型適配，支援航拍桌布、螢幕保護與焦點動效。',
+    why_c: '按電視型號自動匹配推薦停用清單，直接內建到桌面裡，不用再單獨裝工具、不用連電腦敲指令。',
+    why_p_t: '獨佔原創體驗', why_p: '資深影迷預告片自動輪播、Top Shelf 訂閱大卡片、和風天氣全螢幕頁、內建應用市場與一鍵本機 ADB 賦權。',
+    ba_h: '換桌面之前，和之後', ba_sub: '拖曳滑桿對比：告別滿螢幕瀑布流廣告，只留下你的 App、大畫幅桌布與靜謐的客廳。', ba_left: '原裝桌面',
+    orig_h: '四大原創功能', orig_sub: '以下四項均為 AC+ TV Launcher 獨佔原創，Aerial 與 CleanYourTV 原版均不包含。',
+    f1_h: '1. 資深影迷：熱門影視輪播，預告片自動播',
+    f1_p: '打開電視就是今日熱門電影與影集。全螢幕高畫質劇照輪播，停頓片刻即可在桌面原地自動播放帶字幕的預告片，不用點、不用跳 App，同時展示 TMDB、IMDb、爛番茄評分與播出平台；按確認直達 YouTube 觀看完整預告。',
+    f1_tab1: '桌面桌布', f1_tab2: '全螢幕保護',
+    f1_n1: '原圖高畫質無壓暗 · 柔和文字陰影', f1_n2: 'WebView 主播 + 原生 ExoPlayer 兜底', f1_n3: '手機頁填一次 TMDB Key 即可開啟',
+    f2_h: '2. Top Shelf：把想看的內容直接搬上桌面',
+    f2_p: '像 Apple TV 一樣，聚焦第一排 App 時，上方直接呈現大卡片內容流，不用先進 App 翻找。支援自適應 4 / 5 / 6 列版面配置，全 DPI 機型比例一致，第一排背景圖與圖示皆可在手機頁自由替換。',
+    f2_tab1: 'YouTube 訂閱', f2_tab2: '嗶哩熱門', f2_tab3: '虎牙直播',
+    f3_h: '3. 和風天氣：常駐膠囊 + 全螢幕天氣頁',
+    f3_p: '桌面右上角常駐時間與即時天氣，點進內建「天氣」磁貼即可開啟暗色全螢幕天氣頁——即時溫度、體感、空氣品質、天氣預警、整點與七天預報、日出日落及生活指數一屏盡覽；Top Shelf 模式下也支援直接展開天氣大卡片。',
+    f4_h: '4. 系統瘦身：電視上直接做，不碰電腦',
+    f4_p: '不用連電腦、不用敲指令，在電視上拿遙控器就能給臃腫的系統瘦身：自動匹配目前電視型號的推薦停用清單，支援一鍵停用或逐個開關，只停用不解除安裝，隨時可以點「後悔藥」一鍵恢復。',
+    more_h: '細節，同樣毫不妥協', more_sub: '從開機接管、應用安裝到多機型適配，每一步都只為拿起遙控器就能用。',
+    aer_h: 'Apple TV 風格航拍桌布與螢幕保護', aer_p: '航拍片單每天現拉新目錄，支援 1080p / 4K / 4K 杜比視界；螢幕保護還提供我的影片、資深影迷與極簡待機時鐘（白天純白、夜間暗紅）。',
+    aer_tab1: '航拍桌布', aer_tab2: '航拍屏保',
+    m1_h: '內建應用市場', m1_p: '官方直連整合 Emotn Store、Open Shelf、Aptoide TV，自動偵測最新版本：未裝點安裝、新版點更新、最新直接開啟，長按可本機 ADB 賦權。',
+    m2_h: '一鍵設為主畫面', m2_p: '控制中心點擊「設為主畫面」，本機 ADB 一步完成預設桌面、無障礙守護、通知使用權，並把三項系統動畫縮放調至 0.5x，操作更跟手。',
+    m3_h: '訊號源即時預覽', m3_p: '聚焦第一排 HDMI 或直播訊號源磁貼即可全螢幕即時預覽畫面，不用切走就能先看一眼。',
+    m4_h: '手機網頁端設定', m4_p: '同一 Wi-Fi 下瀏覽器開啟 http://電視IP:8799，拖曳排序 App、換圖示、管訂閱、填 API Key，徹底告別電視打字。',
+    m5_h: '繁簡英三語支援', m5_p: '電視端與手機網頁端均完整支援簡體中文、繁體中文（港澳台）與 English，自動跟隨系統語言。',
+    m6_h: '持續同步多機型適配', m6_p: '緊跟上游 Aerial 適配索尼、小米、TCL、雷鳥、海信、飛利浦、極米、萬播等主流電視與投影機。',
+    cmp_h: '一覽對比', t_feat: '功能',
+    t_r1: '資深影迷輪播 + 預告片自動播', t_r2: 'Top Shelf 自訂內容大卡片', t_r3: '和風天氣 + 全螢幕天氣頁',
+    t_wx_a: '內建天氣源', t_wx_c: '外掛提供', t_r4: '內建系統瘦身（免電腦一鍵停用/恢復）', t_sl_c: '獨立 App',
+    t_r5: '內建應用市場 + 本機 ADB 一鍵賦權', t_r6: '標準版 / NoHome 守護版雙包 + 電視內更新',
+    ins_h: '下載與安裝', ins_sub: '不用 root，按你的電視類型任選一個包，下載連結永遠指向 GitHub 最新正式版。',
+    dl1_badge: '推薦 · 大多數電視', dl1_h: '標準版（Standard）', dl1_p: '適用於索尼、小米、外貿盒子及大多數支援更換預設桌面的 Android TV 裝置。支援 ARMv7 / ARMv8 / x64。', dl1_btn: '下載 ACPlus-TV-Launcher.apk',
+    dl2_badge: '受限韌體專用', dl2_h: 'NoHome 守護版', dl2_p: '適用於禁止安裝桌面類 App 的機型（如部分 TCL、海信）。移除 HOME 聲明，透過無障礙服務接管主頁鍵並開機自動進入。', dl2_btn: '下載 ACPlus-TV-Launcher-NoHome.apk',
+    copy_cmd: '複製 ADB 指令',
+    s1_h: '1. 開啟電視偵錯', s1_p: '設定 → 關於 → 連按「內部版本號」7 次，在開發者選項裡開啟「USB 偵錯」與「無線偵錯」。',
+    s2_h: '2. 安裝並一鍵設為主畫面', s2_p: '用隨身碟或上方 ADB 指令安裝，開啟後在控制中心點「設為主畫面」，自動完成權限與 0.5x 動畫最佳化。',
+    s3_h: '3. 手機頁填入 API Key', s3_p: '瀏覽器存取 http://電視IP:8799，填入 TMDB 與和風天氣 Key（頁面內建官方申請直達連結）。',
+    sup_h: '聯繫與讚賞 ☕️', sup_sub: '軟體永久免費開源。如果 AC+ 讓你家客廳清爽了不少，歡迎加微信交流，或隨心請作者喝杯咖啡。',
+    qr1: '作者微信', qr2: '請作者喝咖啡（微信）', qr3: '請作者喝咖啡（支付寶）',
+    foot_ack: '致謝 pengchujin/aerial-tv（MIT）與 Gathin23/cleanyourtv · 截圖為電視實拍，以最新版為準'
+  };
+
+  const ZH_HANS = {};
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    ZH_HANS[el.dataset.i18n] = el.textContent;
+  });
+
+  let currentLang = /zh-(hant|tw|hk|mo)/i.test(navigator.language || '') ? 'zh-Hant' : 'zh';
+  const langBtn = document.getElementById('langBtn');
+
+  function renderVersionPill() {
+    const pill = document.getElementById('versionPill');
+    const base = currentLang === 'zh-Hant' ? ZH_HANT.hero_pill : ZH_HANS.hero_pill;
+    pill.textContent = pill.dataset.ver ? `${pill.dataset.ver} · ${base}` : base;
+  }
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === 'zh-Hant' ? 'zh-Hant' : 'zh-CN';
+    const dict = lang === 'zh-Hant' ? ZH_HANT : ZH_HANS;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (dict[k]) el.textContent = dict[k];
+    });
+    langBtn.textContent = lang === 'zh-Hant' ? '简体' : '繁體';
+    renderVersionPill();
+  }
+
+  langBtn.addEventListener('click', () => applyLang(currentLang === 'zh-Hant' ? 'zh' : 'zh-Hant'));
+  applyLang(currentLang);
+})();
+</script>
+</body>
+</html>
