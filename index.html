@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="assets/app_icon.png">
 <meta property="og:title" content="AC+ TV Launcher">
 <meta property="og:description" content="Aerial + CleanYourTV，二合一，一次装好。打开电视，先看到想看的；系统臃肿，电视上自己就能瘦。">
-<meta property="og:image" content="assets/topshelf-youtube.jpg">
+<meta property="og:image" content="assets/topshelf-youtube.png">
 <style>
   :root {
     --bg: #000000;
@@ -246,13 +246,12 @@
   }
   .tv-shot {
     width: 100%;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--hairline);
-    background: var(--surface);
-    overflow: hidden;
-    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+    background: transparent;
   }
-  .tv-shot img { width: 100%; }
+  .tv-shot img {
+    width: 100%;
+    filter: drop-shadow(0 30px 64px rgba(0, 0, 0, 0.78));
+  }
   .stage-caption {
     margin-top: 14px;
     font-size: 14px;
@@ -464,14 +463,12 @@
   }
 
   .feature-frame {
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    border: 1px solid var(--hairline);
-    background: #08080A;
+    background: transparent;
   }
   .feature-frame img {
     width: 100%;
     transition: opacity 0.22s ease;
+    filter: drop-shadow(0 24px 52px rgba(0, 0, 0, 0.65));
   }
   .feature-notes {
     margin-top: 18px;
@@ -772,7 +769,7 @@
 
       <div class="hero-stage">
         <div class="tv-shot">
-          <img src="assets/topshelf-youtube.jpg" alt="AC+ TV Launcher 主屏幕实拍：YouTube Top Shelf 订阅大卡片与玻璃底板">
+          <img src="assets/topshelf-youtube.png" alt="AC+ TV Launcher 主屏幕实拍：YouTube Top Shelf 订阅大卡片与玻璃底板">
         </div>
         <p class="stage-caption" data-i18n="hero_cap">电视实拍：YouTube 订阅大卡片在上，磨砂玻璃 Dock 在下</p>
       </div>
@@ -816,8 +813,8 @@
         <p data-i18n="ba_sub">拖动滑块对比：告别满屏瀑布流广告，只留下你的 App、大画幅壁纸与静谧的客厅。</p>
       </div>
       <div class="compare-box" id="compareBox" role="slider" tabindex="0" aria-label="换桌面前后对比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--pos: 50%">
-        <img src="assets/aerial-home.jpg" alt="AC+ TV Launcher 干净主屏幕">
-        <img class="compare-before" src="assets/stock-home.jpg" alt="电视原装杂乱首页">
+        <img src="assets/compare-after.jpg" alt="AC+ TV Launcher 干净主屏幕">
+        <img class="compare-before" src="assets/compare-before.jpg" alt="电视原装杂乱首页">
         <div class="compare-divider" aria-hidden="true"></div>
         <div class="compare-handle" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6"/><path d="M15 6l6 6-6 6"/></svg>
@@ -845,12 +842,12 @@
             <p data-i18n="f1_p">打开电视就是今日热门电影与剧集。全屏高清剧照轮播，停顿片刻即可在桌面原地自动播放带字幕的预告片，不用点、不用跳 App，同时展示 TMDB、IMDb、烂番茄评分与播出平台；按确认直达 YouTube 观看完整预告。</p>
           </div>
           <div class="seg" role="tablist" data-switcher="cinephile">
-            <button type="button" role="tab" aria-selected="true" data-src="assets/cinephile-home.jpg" data-i18n="f1_tab1">桌面壁纸</button>
-            <button type="button" role="tab" aria-selected="false" data-src="assets/cinephile-saver.jpg" data-i18n="f1_tab2">全屏屏保</button>
+            <button type="button" role="tab" aria-selected="true" data-src="assets/cinephile-home.png" data-i18n="f1_tab1">桌面壁纸</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/cinephile-saver.png" data-i18n="f1_tab2">全屏屏保</button>
           </div>
         </div>
         <div class="feature-frame">
-          <img id="img-cinephile" src="assets/cinephile-home.jpg" alt="资深影迷壁纸与屏保实拍">
+          <img id="img-cinephile" src="assets/cinephile-home.png" alt="资深影迷壁纸与屏保实拍">
         </div>
         <div class="feature-notes">
           <span class="pill-note" data-i18n="f1_n1">原图高清无压暗 · 柔和文字阴影</span>
@@ -867,14 +864,14 @@
             <p data-i18n="f2_p">像 Apple TV 一样，聚焦第一排 App 时，上方直接呈现大卡片内容流，不用先进 App 翻找。支持自适应 4 / 5 / 6 列布局，全 DPI 机型比例一致，第一排背景图与图标皆可在手机页自由替换。</p>
           </div>
           <div class="seg" role="tablist" data-switcher="topshelf">
-            <button type="button" role="tab" aria-selected="true" data-src="assets/topshelf-youtube.jpg" data-i18n="f2_tab1">YouTube 订阅</button>
-            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-bilibili.jpg" data-i18n="f2_tab2">哔哩热门</button>
-            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-huya.jpg" data-i18n="f2_tab3">虎牙直播</button>
-            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-afusektv.jpg">AfuseKtV</button>
+            <button type="button" role="tab" aria-selected="true" data-src="assets/topshelf-youtube.png" data-i18n="f2_tab1">YouTube 订阅</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-bilibili.png" data-i18n="f2_tab2">哔哩热门</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-huya.png" data-i18n="f2_tab3">虎牙直播</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-afusektv.png">AfuseKtV</button>
           </div>
         </div>
         <div class="feature-frame">
-          <img id="img-topshelf" src="assets/topshelf-youtube.jpg" alt="Top Shelf 内容卡片实拍">
+          <img id="img-topshelf" src="assets/topshelf-youtube.png" alt="Top Shelf 内容卡片实拍">
         </div>
       </article>
 
@@ -887,7 +884,7 @@
           </div>
         </div>
         <div class="feature-frame">
-          <img src="assets/weather-shelf.jpg" alt="和风天气 Shelf 实拍">
+          <img src="assets/weather-shelf.png" alt="和风天气 Shelf 实拍">
         </div>
       </article>
 
@@ -900,7 +897,7 @@
           </div>
         </div>
         <div class="feature-frame">
-          <img src="assets/slimming.jpg" alt="系统瘦身页实拍">
+          <img src="assets/slimming.png" alt="系统瘦身页实拍">
         </div>
       </article>
     </div>
@@ -922,12 +919,12 @@
             <p data-i18n="aer_p">航拍片单每天现拉新目录，支持 1080p / 4K / 4K 杜比视界；屏保还提供我的视频、资深影迷与极简待机时钟（白天纯白、夜间暗红）。</p>
           </div>
           <div class="seg" role="tablist" data-switcher="aerial">
-            <button type="button" role="tab" aria-selected="true" data-src="assets/aerial-home.jpg" data-i18n="aer_tab1">航拍壁纸</button>
-            <button type="button" role="tab" aria-selected="false" data-src="assets/aerial-saver.jpg" data-i18n="aer_tab2">航拍屏保</button>
+            <button type="button" role="tab" aria-selected="true" data-src="assets/aerial-home.png" data-i18n="aer_tab1">航拍壁纸</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/aerial-saver.png" data-i18n="aer_tab2">航拍屏保</button>
           </div>
         </div>
         <div class="feature-frame">
-          <img id="img-aerial" src="assets/aerial-home.jpg" alt="航拍壁纸与屏保实拍">
+          <img id="img-aerial" src="assets/aerial-home.png" alt="航拍壁纸与屏保实拍">
         </div>
       </article>
 
