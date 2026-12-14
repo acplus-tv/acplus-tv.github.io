@@ -111,18 +111,22 @@
   }
   .lang-btn {
     appearance: none;
+    -webkit-appearance: none;
     background: transparent;
     border: 1px solid var(--hairline-strong);
     color: var(--secondary);
+    font-family: inherit;
     font-size: 13px;
     font-weight: 500;
-    padding: 5px 11px;
+    padding: 5px 12px;
     border-radius: 999px;
     cursor: pointer;
     min-height: 30px;
+    text-align: center;
     transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
   }
   .lang-btn:hover { color: var(--label); border-color: rgba(255,255,255,0.32); }
+  .lang-btn option { background: #1c1c1e; color: #f5f5f7; }
   .nav-cta {
     display: inline-flex;
     align-items: center;
@@ -826,7 +830,14 @@
       <a href="https://github.com/alienwaregf/AC-Plus-TV" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="nav-actions">
-      <button type="button" class="lang-btn" id="langBtn" aria-label="Switch language">EN</button>
+      <select class="lang-btn" id="langSelect" aria-label="Switch language">
+        <option value="zh">简体中文</option>
+        <option value="zh-TW">繁體中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="ar">العربية</option>
+      </select>
       <a class="nav-cta" href="#install" data-i18n="nav_download">立即下载</a>
     </div>
   </div>
@@ -1006,7 +1017,7 @@
         <div class="feature-top">
           <div class="feature-copy">
             <h3 data-i18n="aer_h">Apple TV 风格航拍壁纸与屏保</h3>
-            <p data-i18n="aer_p">航拍片单每天现拉新目录，支持 1080p / 4K / 4K 杜比视界；屏保还提供我的视频、资深影迷与极简待机时钟（白天纯白、夜间暗红）。</p>
+            <p data-i18n="aer_p">航拍片单每天现拉新目录，支持 1080p / 4K / 4K 杜比视界；屏保还提供我的视频、资深影迷与 macOS 风格海报墙。</p>
           </div>
           <div class="seg" role="tablist" data-switcher="aerial">
             <button type="button" role="tab" aria-selected="true" data-src="assets/aerial-home.png" data-i18n="aer_tab1">航拍壁纸</button>
@@ -1036,8 +1047,8 @@
           <p data-i18n="m4_p">同一 Wi-Fi 下浏览器打开 <code>http://电视IP:8799</code>，拖拽排序 App、换图标、管订阅、填 API Key，彻底告别电视打字。</p>
         </div>
         <div class="mini-card">
-          <h3 data-i18n="m5_h">繁简英三语支持</h3>
-          <p data-i18n="m5_p">电视端与手机网页端均完整支持简体中文、繁體中文（港澳台）与 English，自动跟随系统语言。</p>
+          <h3 data-i18n="m5_h">六国语言支持</h3>
+          <p data-i18n="m5_p">电视端与手机网页端均完整支持简体中文、繁體中文、English、日本語、한국어 与 العربية，自动跟随系统语言。</p>
         </div>
         <div class="mini-card">
           <h3 data-i18n="m6_h">持续同步多机型适配</h3>
@@ -1263,11 +1274,19 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
   // 3. Copy ADB command
   const copyBtn = document.getElementById('copyBtn');
   const adbCmd = document.getElementById('adbCmd');
+  const COPIED_TEXT = {
+    zh: '已复制 ✓',
+    'zh-TW': '已複製 ✓',
+    en: 'Copied ✓',
+    ja: 'コピー済み ✓',
+    ko: '복사됨 ✓',
+    ar: 'تم النسخ ✓'
+  };
   copyBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(adbCmd.textContent.trim());
       const old = copyBtn.textContent;
-      copyBtn.textContent = currentLang === 'en' ? 'Copied ✓' : '已复制 ✓';
+      copyBtn.textContent = COPIED_TEXT[currentLang] || COPIED_TEXT.en;
       setTimeout(() => { copyBtn.textContent = old; }, 1800);
     } catch (_) {}
   });
@@ -1283,7 +1302,7 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
       }
     }).catch(() => {});
 
-  // 5. Simplified Chinese / English i18n
+  // 5. 6-language i18n (zh, zh-TW, en, ja, ko, ar)
   const EN = {
     nav_originals: 'Originals', nav_compare: 'Compare', nav_more: 'Features', nav_install: 'Install', nav_tg: 'Telegram', nav_download: 'Download',
     hero_pill: 'Android TV 5.0+ · Free & Open Source',
@@ -1310,13 +1329,13 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     f4_h: '4. System Slimming: Debloat Right on Your TV',
     f4_p: 'No PC or command line needed. Automatically matches your TV model’s recommended debloat list for one-click disable or per-app toggling — disables without uninstalling, and restores anytime with one click.',
     more_h: 'Every Detail Considered', more_sub: 'From default home takeover and app installs to multi-brand compatibility, built to work effortlessly with your remote.',
-    aer_h: 'Apple TV-Style Aerial Wallpapers & Screensavers', aer_p: 'Fresh aerial playlists fetched daily with 1080p, 4K, and 4K Dolby Vision support — plus My Videos, Cinephile, and a minimal StandBy clock (white by day, dim red at night).',
+    aer_h: 'Apple TV-Style Aerial Wallpapers & Screensavers', aer_p: 'Fresh aerial playlists fetched daily with 1080p, 4K, and 4K Dolby Vision support — plus My Videos, Cinephile, and a macOS-style Shifting Poster Wall.',
     aer_tab1: 'Aerial Wallpaper', aer_tab2: 'Aerial Screensaver',
     m1_h: 'Built-in Quick Store', m1_p: 'Official direct links for Emotn Store, Open Shelf, and Aptoide TV with automatic version checks — install, update, or launch in one click, and long-press to grant install permission via local ADB.',
     m2_h: 'One-Click Set as Home', m2_p: 'Tap "Set as Home" in Control Center to run local ADB once: sets default launcher, enables Accessibility guard & Notification access, and tunes all three animation scales to 0.5x.',
     m3_h: 'Live Input Preview', m3_p: 'Focus an HDMI or Live TV tile in the top row for an instant full-screen preview before switching.',
     m4_h: 'Phone Web Settings', m4_p: 'Open http://<TV-IP>:8799 on your phone over the same Wi-Fi to reorder apps, swap icons, manage YouTube channels, and enter API keys — no typing on TV.',
-    m5_h: 'Simplified, Traditional & English', m5_p: 'Full Simplified Chinese, Traditional Chinese (HK/TW/MO), and English support across both TV and web UI.',
+    m5_h: 'Six Languages Built In', m5_p: 'Full Simplified Chinese, Traditional Chinese, English, Japanese, Korean, and Arabic support across both TV and web UI — automatically following your system language.',
     m6_h: 'Continuous Device Adaptations', m6_p: 'Synced with upstream Aerial for Sony, Xiaomi, TCL, FFALCON, Hisense, Philips, XGIMI, Wanbo, and more.',
     cmp_h: 'At a Glance', t_feat: 'Feature',
     t_r1: 'Cinephile Carousel + Auto-Playing Trailers', t_r2: 'Top Shelf Custom Content Cards', t_r3: 'QWeather + Full-Screen Weather Page',
@@ -1336,37 +1355,277 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     foot_tg: 'Telegram', foot_repo: 'GitHub Repo'
   };
 
+  const ZH_HANT = {
+    nav_originals: '四大原創', nav_compare: '前後對比', nav_more: '更多特性', nav_install: '下載安裝', nav_tg: 'Telegram 群', nav_download: '立即下載',
+    hero_pill: 'Android TV 5.0+ · 免費開源',
+    hero_title: 'Aerial + CleanYourTV，二合一，一次裝好。',
+    hero_sub: '打開電視，先看到想看的；系統臃腫，電視上自己就能瘦。無廣告、無推薦流，內建資深影迷預告片自動播、Top Shelf 訂閱大卡片、和風天氣與系統瘦身。',
+    hero_dl: '下載最新標準版 APK', hero_install: '安裝指南 / NoHome 版', hero_tg: 'Telegram 交流群',
+    meta_pkg: '套件名稱', meta_free: '永久免費 · MIT 開源', meta_ota: '支援電視端軟體內線上更新',
+    hero_cap: '電視實拍：YouTube 訂閱大卡片在上，磨砂玻璃 Dock 在下',
+    why_h: '為什麼叫 AC+', why_sub: '在兩款優秀開源專案的基礎上，把客廳電視真正日常高頻的體驗做成一體。',
+    why_a: '乾淨的 Apple TV 風格 Android TV 桌面底子，持續同步上游多機型適配，支援航拍桌布、螢幕保護與焦點動效。',
+    why_c: '按電視型號自動比對推薦停用清單，直接內建到桌面裡，不用再單獨裝工具、不用連電腦敲指令。',
+    why_p_t: '獨佔原創體驗', why_p: '資深影迷預告片自動輪播、Top Shelf 訂閱大卡片、和風天氣全螢幕頁、內建應用市集與一鍵本機 ADB 賦權。',
+    ba_h: '換上 AC+ 前後對比', ba_sub: '左右拖動滑塊看看差異：告別雜亂廣告與瀑布流，只留常用 App、純淨畫面與安靜的客廳。', ba_left: '系統原桌面',
+    orig_h: '四大獨佔原創功能', orig_sub: 'AC+ TV Launcher 專屬體驗，原版 Aerial 與 CleanYourTV 均不包含。',
+    f1_h: '1. 資深影迷：熱門影視與預告片自動播',
+    f1_p: '打開電視就是今日熱門電影與影集。全螢幕高畫質劇照無縫輪播，不需跳轉任何 App，直接在桌面自動播放帶字幕的預告片，並同步展示 TMDB、IMDb 與爛番茄評分。',
+    f1_tab1: '桌面桌布', f1_tab2: '螢幕保護',
+    f1_n1: '高畫質原圖不壓暗 · 柔和文字陰影', f1_n2: 'WebView 優先 + 原生 ExoPlayer 備援', f1_n3: '手機頁填入 TMDB Key 即可啟用',
+    f2_h: '2. Top Shelf：你想看的內容直接擺上桌面',
+    f2_p: '像 Apple TV 一樣，焦點移到第一排 App 時，Dock 上方即刻展開訂閱與直播大卡片。完美自適應 4 / 5 / 6 欄與各類電視 DPI，背景與圖示皆可在手機端自訂。',
+    f2_tab1: 'YouTube', f2_tab2: 'Bilibili', f2_tab3: '虎牙直播',
+    f3_h: '3. 和風天氣：右上角狀態膠囊 + 全螢幕預報',
+    f3_p: '右上角常駐清爽的即時時間與天氣。點擊內建天氣圖塊進入暗色全螢幕預報頁，涵蓋即時溫度、體感、AQI、災害預警、逐時與 7 日預報、日出日落及生活指數。',
+    f4_h: '4. 系統瘦身：在電視上直接一鍵精簡',
+    f4_p: '無需電腦與命令列，自動依電視型號比對推薦精簡清單，支援一鍵停用或逐個開關；採用停用而非解除安裝，隨時一鍵還原，安全放心。',
+    more_h: '把每個細節都做到位', more_sub: '從預設主螢幕接管、軟體安裝到多品牌相容，全為遙控器順手操作打造。',
+    aer_h: 'Apple TV 風格航拍桌布與螢幕保護', aer_p: '航拍片單每天現拉新目錄，支援 1080p / 4K / 4K 杜比視界；螢幕保護還提供我的影片、資深影迷與 macOS 風格海報牆。',
+    aer_tab1: '航拍桌布', aer_tab2: '航拍屏保',
+    m1_h: '內建快速應用市集', m1_p: '直連 Emotn Store、Open Shelf、Aptoide TV 官方載點並自動偵測版本，一鍵安裝、更新或啟動，長按還能透過本機 ADB 直接賦予安裝權限。',
+    m2_h: '一鍵設為主螢幕', m2_p: '在控制中心點一下「設為主螢幕」，本機 ADB 自動完成預設桌面設定、無障礙桌面守護、通知權限與 0.5x 動畫縮放優化。',
+    m3_h: '訊號源即時預覽', m3_p: '焦點停在第一排 HDMI 或電視訊號源圖塊時，背景直接全螢幕預覽即時畫面，切換前一目了然。',
+    m4_h: '手機網頁後台管理', m4_p: '同 Wi-Fi 下手機瀏覽器開啟 http://電視IP:8799，排序應用、換圖示、管 YouTube 頻道、填 API Key 全部免在電視打字。',
+    m5_h: '六國語言支援', m5_p: '電視端與手機網頁端皆完整支援簡體中文、繁體中文、English、日本語、한국어 與 العربية，自動跟隨系統語言。',
+    m6_h: '持續同步多機型適配', m6_p: '持續跟進上游 Aerial 適配，覆蓋 Sony、小米、TCL、雷鳥、海信、飛利浦、極米、萬播等主流電視與盒子。',
+    cmp_h: '一目了然的對比', t_feat: '功能項目',
+    t_r1: '資深影迷輪播 + 預告片自動播放', t_r2: 'Top Shelf 自訂訂閱大卡片', t_r3: '和風天氣 + 全螢幕天氣預報頁',
+    t_wx_a: '內建氣象源', t_wx_c: '外掛', t_r4: '內建系統瘦身（電視端直接停用/還原）', t_sl_c: '獨立應用',
+    t_r5: '內建應用市集 + 本機 ADB 一鍵賦權', t_r6: '標準版 / NoHome 雙版本 + 軟體內線上更新',
+    ins_h: '下載與安裝', ins_sub: '無需 Root。請依電視機型挑選對應版本，連結始終指向最新 GitHub Release。',
+    dl1_badge: '推薦 · 絕大多數機型', dl1_h: '標準版（Standard）', dl1_p: '適用於 Sony、小米、機上盒與大多數允許更換預設桌面的 Android TV，支援 ARMv7 / ARMv8 / x64。', dl1_btn: '下載 ACPlus-TV-Launcher.apk',
+    dl2_badge: '受限韌體專用', dl2_h: 'NoHome 守護版', dl2_p: '適用於系統禁止安裝 HOME 應用的機型（部分 TCL / 海信等），移除 CATEGORY_HOME 並透過無障礙接管主頁鍵。', dl2_btn: '下載 ACPlus-TV-Launcher-NoHome.apk',
+    copy_cmd: '複製 ADB 安裝指令',
+    s1_h: '1. 開啟電視除錯模式', s1_p: '設定 → 關於 → 連按「版本號碼」7 次，在開發者選項中開啟「USB 除錯」與「無線除錯」。',
+    s2_h: '2. 安裝並一鍵設為主螢幕', s2_p: '用隨身碟或上方 ADB 指令安裝，開啟後在控制中心點「設為主螢幕」，自動完成權限與 0.5x 動畫優化。',
+    s3_h: '3. 手機頁填入 API Key', s3_p: '瀏覽器開啟 http://電視IP:8799，填入 TMDB 與和風天氣 Key（頁面內建官方申請直達連結）。',
+    sup_h: '交流群與贊賞 ☕️', sup_sub: '軟體永久免費開源。歡迎加入 Telegram 交流群回報機型與討論玩法，或加微信交流、隨心請作者喝杯咖啡。',
+    tg_title: 'AC+ TV 官方 Telegram 交流群', tg_desc: '版本更新通知 · 機型適配回饋 · 客廳折騰交流 · t.me/AC_Plus_TV', tg_btn: '立即加入 →',
+    qr1: '作者微信', qr2: '請作者喝咖啡（微信）', qr3: '請作者喝咖啡（支付寶）',
+    foot_ack: '致謝 pengchujin/aerial-tv（MIT）與 Gathin23/cleanyourtv · 截圖為電視實拍，以最新版為準',
+    foot_tg: 'Telegram 群', foot_repo: 'GitHub 倉庫'
+  };
+
+  const JA = {
+    nav_originals: '4大独自機能', nav_compare: '導入比較', nav_more: '主な機能', nav_install: 'インストール', nav_tg: 'Telegram', nav_download: 'ダウンロード',
+    hero_pill: 'Android TV 5.0+ · 無料・オープンソース',
+    hero_title: 'Aerial + CleanYourTV。2つを1つに、一度のインストールで。',
+    hero_sub: 'テレビをつけたら見たいコンテンツがすぐ目の前に。不要なシステムアプリもテレビ上で直接整理。広告なし・おすすめフィードなし、シネフィル予告編自動再生、Top Shelfカード、QWeather、内蔵システムスリム化を搭載。',
+    hero_dl: '標準版 APK をダウンロード', hero_install: '導入ガイド / NoHome版', hero_tg: 'Telegram グループ',
+    meta_pkg: 'パッケージ', meta_free: '永久無料 · MIT オープンソース', meta_ota: 'テレビ内で直接 OTA アップデート',
+    hero_cap: '実機撮影：上段に YouTube 登録チャンネル Top Shelf、下段にすりガラス Dock',
+    why_h: 'なぜ AC+ なのか', why_sub: '2つの優れたオープンソースを統合し、リビングのテレビ体験を1つに仕上げました。',
+    why_a: 'クリーンな Apple TV 風 Android TV ランチャー基盤。上流の多機種対応を継続同期し、空撮壁紙・スクリーンセーバー・フォーカス演出を搭載。',
+    why_c: '機種ごとの推奨無効化リストをランチャーに直接内蔵。別ツールも PC も不要です。',
+    why_p_t: 'AC+ 独自機能', why_p: 'シネフィル予告編自動再生、Top Shelf コンテンツカード、フルスクリーン天気、内蔵クイックストア、ワンクリック本機 ADB 設定。',
+    ba_h: '導入前後の比較', ba_sub: 'スライダーを動かして比較：雑多な広告フィードを手放し、よく使うアプリと美しいアートだけの落ち着いたリビングへ。', ba_left: '標準ホーム',
+    orig_h: '4つの独自オリジナル機能', orig_sub: 'AC+ TV Launcher だけの専用体験。標準の Aerial や CleanYourTV にはありません。',
+    f1_h: '1. シネフィル：話題作と字幕付き予告編の自動再生',
+    f1_p: '今日の話題映画・ドラマがホーム画面に。高解像度スチールが滑らかに切り替わり、アプリを開かずに字幕付き予告編を自動再生。TMDB・IMDb・Rotten Tomatoes の評価も一覧表示。',
+    f1_tab1: '壁紙', f1_tab2: 'スクリーンセーバー',
+    f1_n1: '元画像を暗くせず鮮明表示 · 柔らかい文字影', f1_n2: 'WebView 優先 + ネイティブ ExoPlayer 自動切替', f1_n3: 'スマホ設定画面で TMDB Key を入力するだけ',
+    f2_h: '2. Top Shelf：見たいコンテンツをホーム画面に',
+    f2_p: 'Apple TV のように1列目のアプリにフォーカスすると、Dock 上部に大きなコンテンツカードを展開。4 / 5 / 6 列とあらゆる DPI に対応し、背景やアイコンもスマホから変更可能。',
+    f2_tab1: 'YouTube', f2_tab2: 'Bilibili', f2_tab3: 'Huya ライブ',
+    f3_h: '3. QWeather：右上ステータス表示 + フルスクリーン天気',
+    f3_p: '現在時刻と天気を右上にすっきり表示。天気タイルを開くとダーク調のフルスクリーン予報画面へ——気温・体感・AQI・警報・時間別/7日間予報・日の出/日の入りまで網羅。',
+    f4_h: '4. システムスリム化：テレビ上でそのまま軽量化',
+    f4_p: 'PC もコマンド入力も不要。テレビの機種に合わせて推奨リストを自動照合し、ワンクリックまたは個別で無効化可能。削除ではなく無効化なのでいつでもワンクリック復元できます。',
+    more_h: '細部までこだわった設計', more_sub: 'デフォルトホーム切替からアプリ導入、多メーカー対応までリモコン操作に最適化。',
+    aer_h: 'Apple TV 風の空撮壁紙とスクリーンセーバー', aer_p: '毎日新しい空撮プレイリストを取得し 1080p / 4K / 4K Dolby Vision に対応。マイ動画、シネフィル、macOS 風ポスターウォールも搭載。',
+    aer_tab1: '空撮壁紙', aer_tab2: '空撮セーバー',
+    m1_h: '内蔵クイックストア', m1_p: 'Emotn Store・Open Shelf・Aptoide TV の公式直リンクと自動更新確認を内蔵。ワンクリックで導入・起動でき、長押しで本機 ADB からインストール権限も付与可能。',
+    m2_h: 'ワンクリックでホームに設定', m2_p: 'コントロールセンターの「ホームに設定」を押すだけで本機 ADB が自動実行。既定ランチャー設定、ユーザー補助ガード、通知アクセス、0.5x アニメーション最適化を一括完了。',
+    m3_h: '外部入力ライブプレビュー', m3_p: '1列目の HDMI やテレビ入力タイルにフォーカスすると、切り替える前に全画面でリアルタイム映像をプレビュー。',
+    m4_h: 'スマホ Web 管理画面', m4_p: '同じ Wi-Fi 上のスマホで http://<テレビIP>:8799 を開くだけ。アプリ並び替え、アイコン変更、YouTube チャンネル設定、API キー入力がテレビ入力なしで完結。',
+    m5_h: '6言語フル対応', m5_p: 'テレビ画面・スマホ Web 画面ともに簡体字中国語・繁体字中国語・英語・日本語・韓国語・アラビア語に対応し、システム言語へ自動追従。',
+    m6_h: '継続的な多機種最適化', m6_p: 'Sony・Xiaomi・TCL・FFALCON・Hisense・Philips・XGIMI・Wanbo など幅広い Android TV / ボックスに対応。',
+    cmp_h: '機能比較一覧', t_feat: '機能',
+    t_r1: 'シネフィル切替 + 予告編自動再生', t_r2: 'Top Shelf カスタムカード', t_r3: 'QWeather + フルスクリーン天気ページ',
+    t_wx_a: '内蔵ソース', t_wx_c: 'プラグイン', t_r4: '内蔵システムスリム化（テレビ上で無効化/復元）', t_sl_c: '別アプリ',
+    t_r5: '内蔵クイックストア + 本機 ADB 権限付与', t_r6: '標準版 / NoHome 2種 APK + アプリ内 OTA',
+    ins_h: 'ダウンロードとインストール', ins_sub: 'Root 不要。お使いのテレビに合った APK を選択してください（常に最新の GitHub Release を指します）。',
+    dl1_badge: 'おすすめ · ほとんどのテレビ', dl1_h: '標準版（Standard）', dl1_p: 'Sony・Xiaomi・ストリーミングボックスなど、既定ランチャーを変更できる大半の Android TV 向け。ARMv7 / ARMv8 / x64 対応。', dl1_btn: 'ACPlus-TV-Launcher.apk をダウンロード',
+    dl2_badge: '制限ファームウェア向け', dl2_h: 'NoHome ガード版', dl2_p: 'HOME アプリの導入をブロックする機種（一部 TCL / Hisense など）向け。CATEGORY_HOME を省きユーザー補助でホームを接管。', dl2_btn: 'ACPlus-TV-Launcher-NoHome.apk をダウンロード',
+    copy_cmd: 'ADB コマンドをコピー',
+    s1_h: '1. テレビのデバッグを有効化', s1_p: '設定 → デバイス情報 → ビルド番号を7回タップし、開発者向けオプションで「USB デバッグ」と「ワイヤレスデバッグ」をオン。',
+    s2_h: '2. インストール＆ワンクリック設定', s2_p: 'USB メモリまたは上の ADB コマンドで導入後、コントロールセンターの「ホームに設定」で権限と 0.5x アニメーションを自動適用。',
+    s3_h: '3. スマホ画面で API Key を入力', s3_p: 'スマホのブラウザで http://<テレビIP>:8799 を開き、TMDB と QWeather のキーを入力（公式取得リンク付き）。',
+    sup_h: 'コミュニティ＆サポート ☕️', sup_sub: '永久無料・オープンソース。更新情報や機種相談は Telegram グループへ。気に入っていただけたらコーヒー1杯のご支援も歓迎です。',
+    tg_title: 'AC+ TV 公式 Telegram グループ', tg_desc: '更新通知 · 機種対応フィードバック · テレビ談義 · t.me/AC_Plus_TV', tg_btn: '参加する →',
+    qr1: '作者 WeChat', qr2: 'コーヒーを奢る（WeChat）', qr3: 'コーヒーを奢る（Alipay）',
+    foot_ack: 'pengchujin/aerial-tv (MIT) & Gathin23/cleanyourtv に感謝 · 画面は実機撮影、最新版を基準とします',
+    foot_tg: 'Telegram', foot_repo: 'GitHub リポジトリ'
+  };
+
+  const KO = {
+    nav_originals: '4대 오리지널', nav_compare: '전후 비교', nav_more: '주요 기능', nav_install: '설치 안내', nav_tg: 'Telegram', nav_download: '다운로드',
+    hero_pill: 'Android TV 5.0+ · 무료 오픈소스',
+    hero_title: 'Aerial + CleanYourTV. 둘을 하나로, 한 번에 설치.',
+    hero_sub: 'TV를 켜면 보고 싶은 콘텐츠가 바로 눈앞에. 번잡한 기본 앱도 TV에서 바로 정리. 광고와 추천 피드 없이 시네필 예고편 자동 재생, Top Shelf 카드, QWeather, 내장 시스템 슬림화를 제공합니다.',
+    hero_dl: '표준판 APK 다운로드', hero_install: '설치 가이드 / NoHome판', hero_tg: 'Telegram 그룹',
+    meta_pkg: '패키지명', meta_free: '영구 무료 · MIT 오픈소스', meta_ota: 'TV 앱 내 OTA 업데이트 지원',
+    hero_cap: '실제 TV 촬영: 상단 YouTube 구독 Top Shelf 카드, 하단 반투명 유리 Dock',
+    why_h: '왜 AC+ 인가요?', why_sub: '두 개의 훌륭한 오픈소스 프로젝트를 결합해 거실 TV의 일상 경험을 하나로 완성했습니다.',
+    why_a: '깔끔한 Apple TV 스타일의 Android TV 런처 기반. 업스트림 다기종 최적화를 지속 동기화하며 항공 배경화면·화면보호기·포커스 모션을 지원합니다.',
+    why_c: 'TV 모델별 권장 비활성화 목록을 런처에 직접 내장 — 별도 도구나 PC가 필요 없습니다.',
+    why_p_t: '독점 오리지널 기능', why_p: '시네필 예고편 자동 재생, Top Shelf 콘텐츠 카드, 풀스크린 날씨, 내장 퀵 스토어, 원클릭 로컬 ADB 설정.',
+    ba_h: '전환 전후 비교', ba_sub: '슬라이더를 움직여 비교해 보세요: 복잡한 광고 피드를 비우고 자주 쓰는 앱과 고화질 아트워크만 남긴 깔끔한 거실.', ba_left: '기본 홈 화면',
+    orig_h: '4가지 독점 오리지널 기능', orig_sub: 'AC+ TV Launcher만의 전용 기능 — 기존 Aerial이나 CleanYourTV에는 없습니다.',
+    f1_h: '1. 시네필: 인기 영화·드라마 & 예고편 자동 재생',
+    f1_p: 'TV를 켜면 오늘의 인기 영화와 드라마가 펼쳐집니다. 고해상도 스틸이 부드럽게 전환되고 앱을 열지 않고도 자막 예고편이 자동 재생되며 TMDB·IMDb·로튼토마토 평점을 함께 보여줍니다.',
+    f1_tab1: '배경화면', f1_tab2: '화면보호기',
+    f1_n1: '원본 스틸 밝기 유지 · 부드러운 텍스트 그림자', f1_n2: 'WebView 우선 + 네이티브 ExoPlayer 자동 전환', f1_n3: '모바일 설정 페이지에서 TMDB Key만 입력',
+    f2_h: '2. Top Shelf: 보고 싶은 콘텐츠를 홈 화면에 바로',
+    f2_p: 'Apple TV처럼 첫 번째 줄 앱에 포커스를 맞추면 Dock 위로 대형 콘텐츠 카드가 펼쳐집니다. 4 / 5 / 6열과 모든 TV DPI에 맞춰 자동 조정되며 배경과 아이콘도 휴대폰에서 변경 가능합니다.',
+    f2_tab1: 'YouTube', f2_tab2: 'Bilibili', f2_tab3: 'Huya 라이브',
+    f3_h: '3. QWeather: 우측 상단 상태 캡슐 + 풀스크린 일기예보',
+    f3_p: '현재 시간과 날씨를 우측 상단에 깔끔하게 표시합니다. 날씨 타일을 열면 다크 풀스크린 예보 페이지에서 기온, 체감온도, AQI, 특보, 시간별/7일 예보, 일출·일몰까지 한눈에 확인합니다.',
+    f4_h: '4. 시스템 슬림화: TV에서 바로 불필요한 앱 정리',
+    f4_p: 'PC나 명령어 없이 TV 모델에 맞는 권장 정리 목록을 자동 매칭해 원클릭 또는 개별 비활성화를 지원합니다. 삭제가 아닌 비활성화 방식이라 언제든 원클릭으로 복원할 수 있습니다.',
+    more_h: '모든 디테일까지 세심하게', more_sub: '기본 런처 설정과 앱 설치부터 다양한 브랜드 호환성까지 리모컨 조작에 최적화했습니다.',
+    aer_h: 'Apple TV 스타일 항공 배경화면 & 화면보호기', aer_p: '매일 새 항공 영상 목록을 받아오며 1080p / 4K / 4K 돌비 비전을 지원합니다. 내 동영상, 시네필, macOS 스타일 포스터 월 화면보호기도 포함됩니다.',
+    aer_tab1: '항공 배경화면', aer_tab2: '항공 화면보호기',
+    m1_h: '내장 퀵 스토어', m1_p: 'Emotn Store, Open Shelf, Aptoide TV 공식 직링크와 자동 버전 체크를 내장해 원클릭 설치·업데이트·실행이 가능하며, 길게 눌러 로컬 ADB로 설치 권한도 바로 부여합니다.',
+    m2_h: '원클릭 기본 홈 설정', m2_p: '제어 센터에서 "기본 홈으로 설정"을 누르면 로컬 ADB로 기본 런처 지정, 접근성 가드, 알림 접근 권한, 0.5x 애니메이션 속도 최적화를 한 번에 완료합니다.',
+    m3_h: '외부 입력 실시간 미리보기', m3_p: '첫 줄의 HDMI 또는 TV 입력 타일에 포커스를 두면 전환 전 전체 화면으로 실시간 영상을 미리 볼 수 있습니다.',
+    m4_h: '모바일 웹 설정 페이지', m4_p: '같은 Wi-Fi의 휴대폰 브라우저에서 http://<TV-IP>:8799에 접속해 앱 정렬, 아이콘 교체, YouTube 채널 관리, API 키 입력을 TV 타이핑 없이 끝낼 수 있습니다.',
+    m5_h: '6개 언어 완벽 지원', m5_p: 'TV UI와 모바일 웹 UI 모두 중국어(간체/번체), 영어, 일본어, 한국어, 아랍어를 지원하며 시스템 언어를 자동 따릅니다.',
+    m6_h: '지속적인 기기 최적화', m6_p: 'Sony, Xiaomi, TCL, FFALCON, Hisense, Philips, XGIMI, Wanbo 등 다양한 Android TV 및 셋톱박스를 지속 지원합니다.',
+    cmp_h: '한눈에 비교', t_feat: '기능',
+    t_r1: '시네필 슬라이드 + 예고편 자동 재생', t_r2: 'Top Shelf 맞춤 콘텐츠 카드', t_r3: 'QWeather + 풀스크린 날씨 페이지',
+    t_wx_a: '내장 소스', t_wx_c: '플러그인', t_r4: '내장 시스템 슬림화 (TV에서 직접 비활성화/복원)', t_sl_c: '별도 앱',
+    t_r5: '내장 퀵 스토어 + 로컬 ADB 원클릭 권한', t_r6: '표준판 / NoHome 2종 APK + 앱 내 OTA',
+    ins_h: '다운로드 및 설치', ins_sub: '루팅 불필요. TV에 맞는 APK를 선택하세요 — 링크는 항상 최신 GitHub Release를 가리킵니다.',
+    dl1_badge: '추천 · 대부분 TV', dl1_h: '표준판 (Standard)', dl1_p: 'Sony, Xiaomi, 셋톱박스 등 기본 런처 변경이 가능한 대부분의 Android TV용. ARMv7 / ARMv8 / x64 지원.', dl1_btn: 'ACPlus-TV-Launcher.apk 다운로드',
+    dl2_badge: '제한 펌웨어 전용', dl2_h: 'NoHome 가드판', dl2_p: 'HOME 앱 설치를 차단하는 펌웨어(일부 TCL / Hisense 등)용. CATEGORY_HOME을 제거하고 접근성으로 홈 키를 제어합니다.', dl2_btn: 'ACPlus-TV-Launcher-NoHome.apk 다운로드',
+    copy_cmd: 'ADB 명령어 복사',
+    s1_h: '1. TV 디버깅 켜기', s1_p: '설정 → 정보 → 빌드 번호를 7번 누른 뒤 개발자 옵션에서 "USB 디버깅"과 "무선 디버깅"을 활성화하세요.',
+    s2_h: '2. 설치 및 원클릭 홈 설정', s2_p: 'USB 메모리나 위 ADB 명령어로 설치한 뒤 제어 센터에서 "기본 홈으로 설정"을 눌러 권한과 0.5x 애니메이션을 자동 적용하세요.',
+    s3_h: '3. 휴대폰에서 API Key 입력', s3_p: '휴대폰 브라우저로 http://<TV-IP>:8799에 접속해 TMDB와 QWeather 키를 입력하세요(공식 발급 링크 내장).',
+    sup_h: '커뮤니티 & 후원 ☕️', sup_sub: '영구 무료 오픈소스입니다. 업데이트 소식과 기기 피드백은 Telegram 그룹에 참여해 주세요. 유용했다면 커피 한 잔 후원도 감사합니다.',
+    tg_title: 'AC+ TV 공식 Telegram 그룹', tg_desc: '업데이트 알림 · 기기 최적화 피드백 · 거실 TV 소통 · t.me/AC_Plus_TV', tg_btn: '참여하기 →',
+    qr1: '개발자 WeChat', qr2: '커피 후원 (WeChat)', qr3: '커피 후원 (Alipay)',
+    foot_ack: 'pengchujin/aerial-tv (MIT) & Gathin23/cleanyourtv에 감사드립니다 · 실제 TV 촬영 화면이며 최신 버전 기준입니다',
+    foot_tg: 'Telegram', foot_repo: 'GitHub 저장소'
+  };
+
+  const AR = {
+    nav_originals: 'المزايا الحصرية', nav_compare: 'المقارنة', nav_more: 'المزيد', nav_install: 'التثبيت', nav_tg: 'تيليجرام', nav_download: 'تحميل',
+    hero_pill: 'Android TV 5.0+ · مجاني ومفتوح المصدر',
+    hero_title: 'Aerial + CleanYourTV. اثنان في واحد، بتثبيت واحد.',
+    hero_sub: 'شغّل تلفازك وشاهد ما تريده فورًا، ونظّف تطبيقات النظام الثقيلة من التلفاز مباشرة. بلا إعلانات ولا خلاصات توصية — مع تشغيل تلقائي لإعلانات الأفلام، بطاقات Top Shelf، طقس QWeather، وتخفيف النظام المدمج.',
+    hero_dl: 'تحميل النسخة القياسية APK', hero_install: 'دليل التثبيت / نسخة NoHome', hero_tg: 'مجموعة تيليجرام',
+    meta_pkg: 'الحزمة', meta_free: 'مجاني للأبد · مفتوح المصدر MIT', meta_ota: 'تحديثات OTA داخل التطبيق على التلفاز',
+    hero_cap: 'لقطة حقيقية من التلفاز: بطاقات اشتراكات YouTube في الأعلى وشريط Dock الزجاجي في الأسفل',
+    why_h: 'لماذا AC+؟', why_sub: 'مبني على مشروعين مفتوحي المصدر في تجربة واحدة متكاملة لغرفة المعيشة.',
+    why_a: 'واجهة Android TV نظيفة بأسلوب Apple TV مع تحديثات مستمرة لتوافق الأجهزة وخلفيات جوية وشاشات توقف وحركة تركيز سلسة.',
+    why_c: 'قوائم تنظيف مطابقة لطراز تلفازك مدمجة مباشرة في الواجهة — دون أدوات إضافية أو حاسوب.',
+    why_p_t: 'مزايا حصرية', why_p: 'عروض سينمائية وتشغيل تلقائي للمقاطع الدعائية، بطاقات Top Shelf، صفحة طقس بملء الشاشة، متجر سريع مدمج، وإعداد ADB محلي بنقرة واحدة.',
+    ba_h: 'قبل وبعد التغيير', ba_sub: 'اسحب الشريط للمقارنة: تخلّص من الإعلانات المزدحمة واحتفظ بتطبيقاتك وصورك الواضحة وهدوء غرفة المعيشة.', ba_left: 'الواجهة الأصلية',
+    orig_h: 'أربع مزايا أصلية حصرية', orig_sub: 'حصرية لـ AC+ TV Launcher — غير موجودة في Aerial أو CleanYourTV الأصليين.',
+    f1_h: '1. عشّاق السينما: أحدث الأفلام وتشغيل تلقائي للإعلانات',
+    f1_p: 'ابدأ بأشهر أفلام ومسلسلات اليوم. صور عالية الدقة تتبدل بسلاسة ثم تشغّل المقاطع الدعائية المترجمة تلقائيًا على الشاشة الرئيسية دون فتح أي تطبيق، مع تقييمات TMDB وIMDb وRotten Tomatoes.',
+    f1_tab1: 'الخلفية', f1_tab2: 'شاشة التوقف',
+    f1_n1: 'صور أصلية واضحة دون تعتيم · ظل نص ناعم', f1_n2: 'WebView أولًا + انتقال تلقائي إلى ExoPlayer', f1_n3: 'التفعيل بإدخال مفتاح TMDB من صفحة الهاتف',
+    f2_h: '2. Top Shelf: محتواك المفضل على الشاشة الرئيسية',
+    f2_p: 'تمامًا مثل Apple TV، عند التركيز على تطبيق في الصف العلوي تظهر بطاقات محتوى كبيرة فوق شريط Dock. يتكيّف مع 4 / 5 / 6 أعمدة ومع جميع دقات DPI مع تخصيص الخلفيات والأيقونات من هاتفك.',
+    f2_tab1: 'YouTube', f2_tab2: 'Bilibili', f2_tab3: 'بث Huya',
+    f3_h: '3. طقس QWeather: كبسولة حالة + توقعات بملء الشاشة',
+    f3_p: 'الوقت والطقس المباشر بأناقة في الزاوية العليا. افتح بطاقة الطقس لعرض توقعات داكنة بملء الشاشة تشمل الحرارة والإحساس الفعلي وجودة الهواء والتنبيهات وتوقعات الساعات والأسبوع.',
+    f4_h: '4. تخفيف النظام: نظّف تلفازك مباشرة',
+    f4_p: 'دون حاسوب أو سطر أوامر. يطابق قائمة التنظيف الموصى بها لطراز تلفازك لتعطيل التطبيقات بنقرة واحدة أو بشكل فردي — تعطيل آمن دون حذف، مع استعادة فورية في أي وقت.',
+    more_h: 'عناية بكل تفصيلة', more_sub: 'من تعيين الواجهة الرئيسية وتثبيت التطبيقات حتى توافق العلامات التجارية، مصمّم لسهولة التحكم بالريموت.',
+    aer_h: 'خلفيات جوية وشاشات توقف بأسلوب Apple TV', aer_p: 'قوائم جوية متجددة يوميًا بدقة 1080p و4K و4K Dolby Vision — بالإضافة إلى فيديوهاتي، عشّاق السينما، وجدار الملصقات بأسلوب macOS.',
+    aer_tab1: 'خلفية جوية', aer_tab2: 'شاشة توقف جوية',
+    m1_h: 'متجر سريع مدمج', m1_p: 'روابط رسمية مباشرة لـ Emotn Store وOpen Shelf وAptoide TV مع فحص تلقائي للإصدارات — تثبيت وتحديث وتشغيل بنقرة واحدة مع منح صلاحية التثبيت عبر ADB محلي.',
+    m2_h: 'تعيين كشاشة رئيسية بنقرة واحدة', m2_p: 'اضغط "تعيين كشاشة رئيسية" في مركز التحكم لتشغيل ADB محليًا مرة واحدة: تعيين الواجهة الافتراضية، تفعيل حارس إمكانية الوصول والإشعارات، وضبط سرعة الحركة إلى 0.5x.',
+    m3_h: 'معاينة مباشرة لمصادر الإشارة', m3_p: 'ركّز على بطاقة HDMI أو البث التلفزيوني في الصف العلوي لمعاينة فورية بملء الشاشة قبل التبديل.',
+    m4_h: 'إعدادات عبر متصفح الهاتف', m4_p: 'افتح http://<TV-IP>:8799 على هاتفك في نفس شبكة Wi-Fi لترتيب التطبيقات وتبديل الأيقونات وإدارة قنوات YouTube وإدخال مفاتيح API دون كتابة على التلفاز.',
+    m5_h: 'دعم ست لغات بالكامل', m5_p: 'دعم كامل للصينية المبسطة والتقليدية والإنجليزية واليابانية والكورية والعربية في واجهة التلفاز وصفحة الهاتف تلقائيًا حسب لغة النظام.',
+    m6_h: 'توافق مستمر مع الأجهزة', m6_p: 'متزامن مع Aerial لأجهزة Sony وXiaomi وTCL وFFALCON وHisense وPhilips وXGIMI وWanbo والمزيد.',
+    cmp_h: 'مقارنة سريعة', t_feat: 'الميزة',
+    t_r1: 'عروض عشّاق السينما + تشغيل تلقائي للإعلانات', t_r2: 'بطاقات Top Shelf المخصصة', t_r3: 'طقس QWeather + صفحة طقس بملء الشاشة',
+    t_wx_a: 'مصدر مدمج', t_wx_c: 'إضافة', t_r4: 'تخفيف النظام المدمج (تعطيل/استعادة من التلفاز)', t_sl_c: 'تطبيق منفصل',
+    t_r5: 'متجر سريع مدمج + صلاحيات ADB المحلية', t_r6: 'نسختا Standard / NoHome + تحديثات OTA',
+    ins_h: 'التحميل والتثبيت', ins_sub: 'لا يتطلب روت. اختر نسخة APK المناسبة لتلفازك — الروابط تشير دائمًا لأحدث إصدار على GitHub.',
+    dl1_badge: 'موصى به · معظم أجهزة التلفاز', dl1_h: 'النسخة القياسية (Standard)', dl1_p: 'لأجهزة Sony وXiaomi وصناديق البث ومعظم أجهزة Android TV التي تسمح بتغيير الواجهة الافتراضية. يدعم ARMv7 / ARMv8 / x64.', dl1_btn: 'تحميل ACPlus-TV-Launcher.apk',
+    dl2_badge: 'للأنظمة المقيدة', dl2_h: 'نسخة NoHome Guard', dl2_p: 'للأنظمة التي تمنع تثبيت تطبيقات HOME (بعض أجهزة TCL وHisense). تزيل CATEGORY_HOME وتتولى زر الرئيسية عبر إمكانية الوصول.', dl2_btn: 'تحميل ACPlus-TV-Launcher-NoHome.apk',
+    copy_cmd: 'نسخ أمر ADB',
+    s1_h: '1. تفعيل التصحيح على التلفاز', s1_p: 'الإعدادات → حول → اضغط رقم الإصدار 7 مرات، ثم فعّل "تصحيح USB" و"التصحيح اللاسلكي" في خيارات المطور.',
+    s2_h: '2. التثبيت والتعيين بنقرة واحدة', s2_p: 'ثبّت عبر فلاش USB أو أمر ADB أعلاه، ثم اضغط "تعيين كشاشة رئيسية" في مركز التحكم لإكمال الصلاحيات وسرعة 0.5x.',
+    s3_h: '3. إدخال مفاتيح API من هاتفك', s3_p: 'افتح http://<TV-IP>:8799 في متصفح هاتفك لإدخال مفاتيح TMDB وQWeather (روابط التسجيل الرسمية مضمّنة في الصفحة).',
+    sup_h: 'المجتمع والدعم ☕️', sup_sub: 'مجاني ومفتوح المصدر للأبد. انضم لمجموعة تيليجرام لمتابعة التحديثات ومشاركة ملاحظات الأجهزة، أو ادعم المؤلف بفنجان قهوة.',
+    tg_title: 'مجموعة تيليجرام الرسمية لـ AC+ TV', tg_desc: 'إشعارات التحديثات · توافق الأجهزة · نقاشات التلفاز · t.me/AC_Plus_TV', tg_btn: 'انضم الآن ←',
+    qr1: 'WeChat المؤلف', qr2: 'ادعم بفنجان قهوة (WeChat)', qr3: 'ادعم بفنجان قهوة (Alipay)',
+    foot_ack: 'شكرًا لـ pengchujin/aerial-tv (MIT) وGathin23/cleanyourtv · الصور من تصوير تلفاز حقيقي وتُحدّث مع الإصدارات',
+    foot_tg: 'تيليجرام', foot_repo: 'مستودع GitHub'
+  };
+
   const ZH_HANS = {};
   document.querySelectorAll('[data-i18n]').forEach(el => {
     ZH_HANS[el.dataset.i18n] = el.textContent;
   });
 
-  let currentLang = /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
-  const langBtn = document.getElementById('langBtn');
+  const DICTS = { zh: ZH_HANS, 'zh-TW': ZH_HANT, en: EN, ja: JA, ko: KO, ar: AR };
+  const HTML_LANG = { zh: 'zh-CN', 'zh-TW': 'zh-Hant', en: 'en', ja: 'ja', ko: 'ko', ar: 'ar' };
+  const TITLES = {
+    zh: 'AC+ TV Launcher — Aerial + CleanYourTV，二合一，一次装好',
+    'zh-TW': 'AC+ TV Launcher — Aerial + CleanYourTV，二合一，一次裝好',
+    en: 'AC+ TV Launcher — Aerial + CleanYourTV, Two in One',
+    ja: 'AC+ TV Launcher — Aerial + CleanYourTV、2つを1つに',
+    ko: 'AC+ TV Launcher — Aerial + CleanYourTV, 둘을 하나로',
+    ar: 'AC+ TV Launcher — Aerial + CleanYourTV، اثنان في واحد'
+  };
+
+  function detectLang() {
+    try {
+      const saved = localStorage.getItem('acplus_site_lang');
+      if (saved && DICTS[saved]) return saved;
+    } catch (_) {}
+    const raw = (navigator.language || '').toLowerCase();
+    if (raw.startsWith('zh')) {
+      return /(hant|tw|hk|mo)/.test(raw) ? 'zh-TW' : 'zh';
+    }
+    if (raw.startsWith('ja')) return 'ja';
+    if (raw.startsWith('ko')) return 'ko';
+    if (raw.startsWith('ar')) return 'ar';
+    return 'en';
+  }
+
+  let currentLang = detectLang();
+  const langSelect = document.getElementById('langSelect');
 
   function renderVersionPill() {
     const pill = document.getElementById('versionPill');
-    const base = currentLang === 'en' ? EN.hero_pill : ZH_HANS.hero_pill;
+    const dict = DICTS[currentLang] || EN;
+    const base = dict.hero_pill;
     pill.textContent = pill.dataset.ver ? `${pill.dataset.ver} · ${base}` : base;
   }
 
-  function applyLang(lang) {
+  function applyLang(lang, persist) {
+    if (!DICTS[lang]) lang = 'en';
     currentLang = lang;
-    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
-    document.title = lang === 'en'
-      ? 'AC+ TV Launcher — Aerial + CleanYourTV, Two in One'
-      : 'AC+ TV Launcher — Aerial + CleanYourTV，二合一，一次装好';
-    const dict = lang === 'en' ? EN : ZH_HANS;
+    if (persist) {
+      try { localStorage.setItem('acplus_site_lang', lang); } catch (_) {}
+    }
+    document.documentElement.lang = HTML_LANG[lang] || 'en';
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = TITLES[lang] || TITLES.en;
+    const dict = DICTS[lang];
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const k = el.dataset.i18n;
       if (dict[k]) el.textContent = dict[k];
     });
-    langBtn.textContent = lang === 'en' ? '中文' : 'EN';
+    if (langSelect) langSelect.value = lang;
     renderVersionPill();
   }
 
-  langBtn.addEventListener('click', () => applyLang(currentLang === 'en' ? 'zh' : 'en'));
-  applyLang(currentLang);
+  if (langSelect) {
+    langSelect.addEventListener('change', e => applyLang(e.target.value, true));
+  }
+  applyLang(currentLang, false);
 })();
 </script>
 </body>
