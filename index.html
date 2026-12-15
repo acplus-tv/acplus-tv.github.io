@@ -944,6 +944,7 @@
           </div>
           <div class="seg" role="tablist" data-switcher="cinephile">
             <button type="button" role="tab" aria-selected="true" data-src="assets/cinephile-home.png" data-i18n="f1_tab1">桌面壁纸</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/cinephile-playing.png" data-i18n="f1_tab_play">预告片播放</button>
             <button type="button" role="tab" aria-selected="false" data-src="assets/cinephile-saver.png" data-i18n="f1_tab2">全屏屏保</button>
           </div>
         </div>
@@ -967,8 +968,11 @@
           <div class="seg" role="tablist" data-switcher="topshelf">
             <button type="button" role="tab" aria-selected="true" data-src="assets/topshelf-youtube.png" data-i18n="f2_tab1">YouTube 订阅</button>
             <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-bilibili.png" data-i18n="f2_tab2">哔哩热门</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-mybv.png">MyBV</button>
             <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-huya.png" data-i18n="f2_tab3">虎牙直播</button>
-            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-afusektv.jpg">AfuseKtV</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-afusektv.png">AfuseKtV 1</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-afusektv2.png">AfuseKtV 2</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/topshelf-browsehere.png">BrowseHere</button>
           </div>
         </div>
         <div class="feature-frame">
@@ -985,7 +989,7 @@
           </div>
         </div>
         <div class="feature-frame">
-          <img src="assets/weather-shelf.jpg" alt="和风天气 Shelf 实拍">
+          <img src="assets/weather-shelf.png" alt="和风天气 Shelf 实拍">
         </div>
       </article>
 
@@ -1022,6 +1026,7 @@
           <div class="seg" role="tablist" data-switcher="aerial">
             <button type="button" role="tab" aria-selected="true" data-src="assets/aerial-home.png" data-i18n="aer_tab1">航拍壁纸</button>
             <button type="button" role="tab" aria-selected="false" data-src="assets/aerial-saver.png" data-i18n="aer_tab2">航拍屏保</button>
+            <button type="button" role="tab" aria-selected="false" data-src="assets/poster-wall.png" data-i18n="aer_tab3">海报墙屏保</button>
           </div>
         </div>
         <div class="feature-frame">
@@ -1319,7 +1324,7 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     orig_h: 'Four Original Features', orig_sub: 'Exclusive to AC+ TV Launcher — not found in stock Aerial or CleanYourTV.',
     f1_h: '1. Cinephile: Trending Movies & Auto-Playing Trailers',
     f1_p: 'Greet your TV with today’s trending movies and shows. Full-screen high-res stills rotate seamlessly, then auto-play subtitled trailers right on the home screen without launching any app — complete with TMDB, IMDb, and Rotten Tomatoes ratings.',
-    f1_tab1: 'Wallpaper', f1_tab2: 'Screensaver',
+    f1_tab1: 'Wallpaper', f1_tab_play: 'Trailer Playing', f1_tab2: 'Screensaver',
     f1_n1: 'Un-dimmed original stills · Soft text shadow', f1_n2: 'WebView primary + native ExoPlayer fallback', f1_n3: 'Enable with a TMDB Key on the phone page',
     f2_h: '2. Top Shelf: Your Content Right on Home',
     f2_p: 'Just like Apple TV, focusing a top-row app reveals large content cards above the Dock. Adapts smoothly across 4 / 5 / 6 columns and every TV DPI, with customizable backgrounds and icons from your phone.',
@@ -1330,7 +1335,7 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     f4_p: 'No PC or command line needed. Automatically matches your TV model’s recommended debloat list for one-click disable or per-app toggling — disables without uninstalling, and restores anytime with one click.',
     more_h: 'Every Detail Considered', more_sub: 'From default home takeover and app installs to multi-brand compatibility, built to work effortlessly with your remote.',
     aer_h: 'Apple TV-Style Aerial Wallpapers & Screensavers', aer_p: 'Fresh aerial playlists fetched daily with 1080p, 4K, and 4K Dolby Vision support — plus My Videos, Cinephile, and a macOS-style Shifting Poster Wall.',
-    aer_tab1: 'Aerial Wallpaper', aer_tab2: 'Aerial Screensaver',
+    aer_tab1: 'Aerial Wallpaper', aer_tab2: 'Aerial Screensaver', aer_tab3: 'Poster Wall',
     m1_h: 'Built-in Quick Store', m1_p: 'Official direct links for Emotn Store, Open Shelf, and Aptoide TV with automatic version checks — install, update, or launch in one click, and long-press to grant install permission via local ADB.',
     m2_h: 'One-Click Set as Home', m2_p: 'Tap "Set as Home" in Control Center to run local ADB once: sets default launcher, enables Accessibility guard & Notification access, and tunes all three animation scales to 0.5x.',
     m3_h: 'Live Input Preview', m3_p: 'Focus an HDMI or Live TV tile in the top row for an instant full-screen preview before switching.',
@@ -1371,7 +1376,7 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     orig_h: '四大獨佔原創功能', orig_sub: 'AC+ TV Launcher 專屬體驗，原版 Aerial 與 CleanYourTV 均不包含。',
     f1_h: '1. 資深影迷：熱門影視與預告片自動播',
     f1_p: '打開電視就是今日熱門電影與影集。全螢幕高畫質劇照無縫輪播，不需跳轉任何 App，直接在桌面自動播放帶字幕的預告片，並同步展示 TMDB、IMDb 與爛番茄評分。',
-    f1_tab1: '桌面桌布', f1_tab2: '螢幕保護',
+    f1_tab1: '桌面桌布', f1_tab_play: '預告片播放', f1_tab2: '螢幕保護',
     f1_n1: '高畫質原圖不壓暗 · 柔和文字陰影', f1_n2: 'WebView 優先 + 原生 ExoPlayer 備援', f1_n3: '手機頁填入 TMDB Key 即可啟用',
     f2_h: '2. Top Shelf：你想看的內容直接擺上桌面',
     f2_p: '像 Apple TV 一樣，焦點移到第一排 App 時，Dock 上方即刻展開訂閱與直播大卡片。完美自適應 4 / 5 / 6 欄與各類電視 DPI，背景與圖示皆可在手機端自訂。',
@@ -1382,7 +1387,7 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     f4_p: '無需電腦與命令列，自動依電視型號比對推薦精簡清單，支援一鍵停用或逐個開關；採用停用而非解除安裝，隨時一鍵還原，安全放心。',
     more_h: '把每個細節都做到位', more_sub: '從預設主螢幕接管、軟體安裝到多品牌相容，全為遙控器順手操作打造。',
     aer_h: 'Apple TV 風格航拍桌布與螢幕保護', aer_p: '航拍片單每天現拉新目錄，支援 1080p / 4K / 4K 杜比視界；螢幕保護還提供我的影片、資深影迷與 macOS 風格海報牆。',
-    aer_tab1: '航拍桌布', aer_tab2: '航拍屏保',
+    aer_tab1: '航拍桌布', aer_tab2: '航拍屏保', aer_tab3: '海報牆屏保',
     m1_h: '內建快速應用市集', m1_p: '直連 Emotn Store、Open Shelf、Aptoide TV 官方載點並自動偵測版本，一鍵安裝、更新或啟動，長按還能透過本機 ADB 直接賦予安裝權限。',
     m2_h: '一鍵設為主螢幕', m2_p: '在控制中心點一下「設為主螢幕」，本機 ADB 自動完成預設桌面設定、無障礙桌面守護、通知權限與 0.5x 動畫縮放優化。',
     m3_h: '訊號源即時預覽', m3_p: '焦點停在第一排 HDMI 或電視訊號源圖塊時，背景直接全螢幕預覽即時畫面，切換前一目了然。',
@@ -1423,7 +1428,7 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     orig_h: '4つの独自オリジナル機能', orig_sub: 'AC+ TV Launcher だけの専用体験。標準の Aerial や CleanYourTV にはありません。',
     f1_h: '1. シネフィル：話題作と字幕付き予告編の自動再生',
     f1_p: '今日の話題映画・ドラマがホーム画面に。高解像度スチールが滑らかに切り替わり、アプリを開かずに字幕付き予告編を自動再生。TMDB・IMDb・Rotten Tomatoes の評価も一覧表示。',
-    f1_tab1: '壁紙', f1_tab2: 'スクリーンセーバー',
+    f1_tab1: '壁紙', f1_tab_play: '予告編再生中', f1_tab2: 'スクリーンセーバー',
     f1_n1: '元画像を暗くせず鮮明表示 · 柔らかい文字影', f1_n2: 'WebView 優先 + ネイティブ ExoPlayer 自動切替', f1_n3: 'スマホ設定画面で TMDB Key を入力するだけ',
     f2_h: '2. Top Shelf：見たいコンテンツをホーム画面に',
     f2_p: 'Apple TV のように1列目のアプリにフォーカスすると、Dock 上部に大きなコンテンツカードを展開。4 / 5 / 6 列とあらゆる DPI に対応し、背景やアイコンもスマホから変更可能。',
@@ -1434,7 +1439,7 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     f4_p: 'PC もコマンド入力も不要。テレビの機種に合わせて推奨リストを自動照合し、ワンクリックまたは個別で無効化可能。削除ではなく無効化なのでいつでもワンクリック復元できます。',
     more_h: '細部までこだわった設計', more_sub: 'デフォルトホーム切替からアプリ導入、多メーカー対応までリモコン操作に最適化。',
     aer_h: 'Apple TV 風の空撮壁紙とスクリーンセーバー', aer_p: '毎日新しい空撮プレイリストを取得し 1080p / 4K / 4K Dolby Vision に対応。マイ動画、シネフィル、macOS 風ポスターウォールも搭載。',
-    aer_tab1: '空撮壁紙', aer_tab2: '空撮セーバー',
+    aer_tab1: '空撮壁紙', aer_tab2: '空撮セーバー', aer_tab3: 'ポスターウォール',
     m1_h: '内蔵クイックストア', m1_p: 'Emotn Store・Open Shelf・Aptoide TV の公式直リンクと自動更新確認を内蔵。ワンクリックで導入・起動でき、長押しで本機 ADB からインストール権限も付与可能。',
     m2_h: 'ワンクリックでホームに設定', m2_p: 'コントロールセンターの「ホームに設定」を押すだけで本機 ADB が自動実行。既定ランチャー設定、ユーザー補助ガード、通知アクセス、0.5x アニメーション最適化を一括完了。',
     m3_h: '外部入力ライブプレビュー', m3_p: '1列目の HDMI やテレビ入力タイルにフォーカスすると、切り替える前に全画面でリアルタイム映像をプレビュー。',
@@ -1475,7 +1480,7 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     orig_h: '4가지 독점 오리지널 기능', orig_sub: 'AC+ TV Launcher만의 전용 기능 — 기존 Aerial이나 CleanYourTV에는 없습니다.',
     f1_h: '1. 시네필: 인기 영화·드라마 & 예고편 자동 재생',
     f1_p: 'TV를 켜면 오늘의 인기 영화와 드라마가 펼쳐집니다. 고해상도 스틸이 부드럽게 전환되고 앱을 열지 않고도 자막 예고편이 자동 재생되며 TMDB·IMDb·로튼토마토 평점을 함께 보여줍니다.',
-    f1_tab1: '배경화면', f1_tab2: '화면보호기',
+    f1_tab1: '배경화면', f1_tab_play: '예고편 재생 중', f1_tab2: '화면보호기',
     f1_n1: '원본 스틸 밝기 유지 · 부드러운 텍스트 그림자', f1_n2: 'WebView 우선 + 네이티브 ExoPlayer 자동 전환', f1_n3: '모바일 설정 페이지에서 TMDB Key만 입력',
     f2_h: '2. Top Shelf: 보고 싶은 콘텐츠를 홈 화면에 바로',
     f2_p: 'Apple TV처럼 첫 번째 줄 앱에 포커스를 맞추면 Dock 위로 대형 콘텐츠 카드가 펼쳐집니다. 4 / 5 / 6열과 모든 TV DPI에 맞춰 자동 조정되며 배경과 아이콘도 휴대폰에서 변경 가능합니다.',
@@ -1486,7 +1491,7 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     f4_p: 'PC나 명령어 없이 TV 모델에 맞는 권장 정리 목록을 자동 매칭해 원클릭 또는 개별 비활성화를 지원합니다. 삭제가 아닌 비활성화 방식이라 언제든 원클릭으로 복원할 수 있습니다.',
     more_h: '모든 디테일까지 세심하게', more_sub: '기본 런처 설정과 앱 설치부터 다양한 브랜드 호환성까지 리모컨 조작에 최적화했습니다.',
     aer_h: 'Apple TV 스타일 항공 배경화면 & 화면보호기', aer_p: '매일 새 항공 영상 목록을 받아오며 1080p / 4K / 4K 돌비 비전을 지원합니다. 내 동영상, 시네필, macOS 스타일 포스터 월 화면보호기도 포함됩니다.',
-    aer_tab1: '항공 배경화면', aer_tab2: '항공 화면보호기',
+    aer_tab1: '항공 배경화면', aer_tab2: '항공 화면보호기', aer_tab3: '포스터 월',
     m1_h: '내장 퀵 스토어', m1_p: 'Emotn Store, Open Shelf, Aptoide TV 공식 직링크와 자동 버전 체크를 내장해 원클릭 설치·업데이트·실행이 가능하며, 길게 눌러 로컬 ADB로 설치 권한도 바로 부여합니다.',
     m2_h: '원클릭 기본 홈 설정', m2_p: '제어 센터에서 "기본 홈으로 설정"을 누르면 로컬 ADB로 기본 런처 지정, 접근성 가드, 알림 접근 권한, 0.5x 애니메이션 속도 최적화를 한 번에 완료합니다.',
     m3_h: '외부 입력 실시간 미리보기', m3_p: '첫 줄의 HDMI 또는 TV 입력 타일에 포커스를 두면 전환 전 전체 화면으로 실시간 영상을 미리 볼 수 있습니다.',
@@ -1527,7 +1532,7 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     orig_h: 'أربع مزايا أصلية حصرية', orig_sub: 'حصرية لـ AC+ TV Launcher — غير موجودة في Aerial أو CleanYourTV الأصليين.',
     f1_h: '1. عشّاق السينما: أحدث الأفلام وتشغيل تلقائي للإعلانات',
     f1_p: 'ابدأ بأشهر أفلام ومسلسلات اليوم. صور عالية الدقة تتبدل بسلاسة ثم تشغّل المقاطع الدعائية المترجمة تلقائيًا على الشاشة الرئيسية دون فتح أي تطبيق، مع تقييمات TMDB وIMDb وRotten Tomatoes.',
-    f1_tab1: 'الخلفية', f1_tab2: 'شاشة التوقف',
+    f1_tab1: 'الخلفية', f1_tab_play: 'تشغيل الإعلان', f1_tab2: 'شاشة التوقف',
     f1_n1: 'صور أصلية واضحة دون تعتيم · ظل نص ناعم', f1_n2: 'WebView أولًا + انتقال تلقائي إلى ExoPlayer', f1_n3: 'التفعيل بإدخال مفتاح TMDB من صفحة الهاتف',
     f2_h: '2. Top Shelf: محتواك المفضل على الشاشة الرئيسية',
     f2_p: 'تمامًا مثل Apple TV، عند التركيز على تطبيق في الصف العلوي تظهر بطاقات محتوى كبيرة فوق شريط Dock. يتكيّف مع 4 / 5 / 6 أعمدة ومع جميع دقات DPI مع تخصيص الخلفيات والأيقونات من هاتفك.',
@@ -1538,7 +1543,7 @@ adb -s &lt;电视IP&gt;:5555 install -r ACPlus-TV-Launcher.apk</pre>
     f4_p: 'دون حاسوب أو سطر أوامر. يطابق قائمة التنظيف الموصى بها لطراز تلفازك لتعطيل التطبيقات بنقرة واحدة أو بشكل فردي — تعطيل آمن دون حذف، مع استعادة فورية في أي وقت.',
     more_h: 'عناية بكل تفصيلة', more_sub: 'من تعيين الواجهة الرئيسية وتثبيت التطبيقات حتى توافق العلامات التجارية، مصمّم لسهولة التحكم بالريموت.',
     aer_h: 'خلفيات جوية وشاشات توقف بأسلوب Apple TV', aer_p: 'قوائم جوية متجددة يوميًا بدقة 1080p و4K و4K Dolby Vision — بالإضافة إلى فيديوهاتي، عشّاق السينما، وجدار الملصقات بأسلوب macOS.',
-    aer_tab1: 'خلفية جوية', aer_tab2: 'شاشة توقف جوية',
+    aer_tab1: 'خلفية جوية', aer_tab2: 'شاشة توقف جوية', aer_tab3: 'جدار الملصقات',
     m1_h: 'متجر سريع مدمج', m1_p: 'روابط رسمية مباشرة لـ Emotn Store وOpen Shelf وAptoide TV مع فحص تلقائي للإصدارات — تثبيت وتحديث وتشغيل بنقرة واحدة مع منح صلاحية التثبيت عبر ADB محلي.',
     m2_h: 'تعيين كشاشة رئيسية بنقرة واحدة', m2_p: 'اضغط "تعيين كشاشة رئيسية" في مركز التحكم لتشغيل ADB محليًا مرة واحدة: تعيين الواجهة الافتراضية، تفعيل حارس إمكانية الوصول والإشعارات، وضبط سرعة الحركة إلى 0.5x.',
     m3_h: 'معاينة مباشرة لمصادر الإشارة', m3_p: 'ركّز على بطاقة HDMI أو البث التلفزيوني في الصف العلوي لمعاينة فورية بملء الشاشة قبل التبديل.',
